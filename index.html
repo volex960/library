@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة مشاريع VIZORA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:#f3f5f9;color:#1b2233;line-height:1.6}
+header{background:#1f3a8a;color:#fff;text-align:center;padding:26px 14px}header h1{margin:0;font-size:1.6rem}header p{margin:6px 0 0;opacity:.9}
+main{max-width:720px;margin:0 auto;padding:14px}
+input{width:100%;padding:13px;border:1.5px solid #cfd6e6;border-radius:12px;font-size:1.05rem;margin-bottom:12px}
+.day{margin:18px 0 6px;color:#1f3a8a;font-weight:700}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 1px 5px #0001}
+.card h3{margin:0 0 4px;font-size:1.1rem}.card p{margin:0 0 10px;color:#4a5570;font-size:.95rem}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:8px 14px;border-radius:10px;background:#e8edfb;color:#1f3a8a;text-decoration:none;font-size:.92rem;font-weight:600}
+.links a.main{background:#1f3a8a;color:#fff}
+.count{color:#4a5570;font-size:.9rem;margin-bottom:8px}
+</style></head><body>
+<header><h1>مكتبة مشاريع VIZORA</h1><p>كل المشاريع المنشورة في مكان واحد، تتحدث يومياً</p></header>
+<main>
+<input id="q" placeholder="ابحث في المشاريع..." type="search">
+<div class="count" id="cnt"></div>
+<div id="list"></div>
+</main>
+<script>
+const P=[
+{d:"2026-12-03",t:"حاسبة الزكاة",x:"احسب زكاة النقد والذهب والفضة وعروض التجارة.",r:"zakat-calculator",b:"vizora-zakat"},
+{d:"2026-12-03",t:"مؤقت بومودورو",x:"جلسات تركيز واستراحات مع تنبيه صوتي وعداد يومي.",r:"pomodoro-ar",b:"vizora-pomodoro"},
+{d:"2026-12-03",t:"محول التاريخ هجري وميلادي",x:"تحويل التاريخ بين الهجري (أم القرى) والميلادي.",r:"hijri-converter",b:"vizora-hijri"}
+];
+const ar=new Intl.DateTimeFormat("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+function draw(){const q=document.getElementById("q").value.trim();
+ const L=P.filter(p=>!q||(p.t+p.x).includes(q));
+ document.getElementById("cnt").textContent="عدد المشاريع: "+L.length;
+ let h="",last="";
+ L.forEach(p=>{if(p.d!==last){last=p.d;h+=`<div class="day">${ar.format(new Date(p.d))}</div>`}
+  h+=`<div class="card"><h3>${p.t}</h3><p>${p.x}</p><div class="links"><a class="main" href="https://volex960.github.io/${p.r}/">فتح الموقع</a>`+
+  (p.b?`<a href="https://${p.b}.blogspot.com/">نسخة بلوجر</a>`:"")+`<a href="https://github.com/volex960/${p.r}">الكود على GitHub</a></div></div>`});
+ document.getElementById("list").innerHTML=h||"<p>لا نتائج.</p>"}
+document.getElementById("q").oninput=draw;draw();
+</script></body></html>
