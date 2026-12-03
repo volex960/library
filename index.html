@@ -49,12 +49,19 @@ var cache={};
 function cached(url){if(cache[url])return Promise.resolve(cache[url]);
  return fetch(url).then(function(r){return r.ok?r.json():null}).then(function(j){cache[url]=j;return j}).catch(function(){return null})}
 function check(p,i){
- Promise.all([cached("https://api.github.com/repos/volex960/"+p.r+"/pages"),
+ Promise.all([cached("https://api.github.com/repos/volex960/"+p.r),
               cached("https://api.github.com/repos/volex960/"+p.r+"/commits?per_page=1")]).then(function(a){
-  var pg=a[0],cm=a[1],el=document.getElementById("st-"+i),ce=document.getElementById("cm-"+i);
-  if(el&&pg){var built=pg.status==="built";el.className="st "+(built?"ok":"bad");el.lastChild.textContent=built?"الموقع شغال":"البناء "+esc(pg.status||"غير معروف")}
-  else if(el){el.lastChild.textContent="الحالة غير متاحة"}
-  if(ce&&cm&&cm[0]){var d=new Date(cm[0].commit.committer.date);ce.textContent="آخر تحديث: "+ar.format(d)}
+  var rp=a[0],cm=a[1],el=document.getElementById("st-"+i),ce=document.getElementById("cm-"+i);
+  if(el){
+   if(rp&&rp.has_pages){el.className="st ok";el.lastChild.textContent="الموقع منشور"}
+   else if(rp){el.className="st bad";el.lastChild.textContent="GitHub Pages مش متفعّل"}
+   else {el.className="st bad";el.lastChild.textContent="الريبو غير متاح"}
+  }
+  if(ce){
+   var t=(cm&&cm[0])?cm[0].commit.committer.date:(rp&&rp.pushed_at);
+   if(t){var d=new Date(t);ce.textContent="آخر تحديث: "+ar.format(d)+" - "+d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+   else ce.textContent=""
+  }
  })}
 document.getElementById("q").oninput=draw;
 window.onSite=function(c){if(c&&c.projects){P=c.projects;draw()}};
