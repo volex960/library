@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نماذج — معاينة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f14;color:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.site{display:none}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;border-radius:14px;font-weight:700;font-size:15.5px;transition:transform .18s ease,box-shadow .18s ease}
+.b:active{transform:scale(.97)}
+.wa{background:#25d366;color:#062110;box-shadow:0 10px 26px -10px rgba(37,211,102,.8)}
+.gh{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+/* MASTER */
+#master{font-family:Almarai,Tahoma,sans-serif;background:#0d0b09}
+#master .hero{position:relative;padding:64px 20px 54px;text-align:center;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#2a1d10 0%,#0d0b09 62%)}
+#master .glow{position:absolute;inset:auto 50% -40% 50%;width:520px;height:520px;transform:translateX(50%);background:radial-gradient(circle,rgba(217,161,59,.30),transparent 62%)}
+#master .art{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:300px;opacity:.22;stroke:#d9a13b;fill:none;stroke-width:1.6}
+#master .eyebrow{position:relative;font-size:12px;letter-spacing:2px;color:#d9a13b}
+#master h1{position:relative;font-size:52px;font-weight:800;letter-spacing:2px;margin:8px 0 2px;background:linear-gradient(180deg,#fff,#e6c483);-webkit-background-clip:text;background-clip:text;color:transparent}
+#master .lead{position:relative;font-size:16px;color:#e7d7bd}
+#master .tag{position:relative;margin:16px auto 0;max-width:430px;font-size:14.5px;line-height:1.9;color:#c3b6a4}
+#master .strip{display:flex;justify-content:space-around;padding:16px 12px;border-top:1px solid rgba(217,161,59,.18);border-bottom:1px solid rgba(217,161,59,.18);font-size:12.5px;color:#d9a13b}
+#master .sec{padding:38px 18px 6px}
+#master h2{font-size:19px;margin-bottom:18px;text-align:center}
+#master .cards{display:grid;gap:12px}
+#master .c{background:linear-gradient(160deg,#181310,#120f0c);border:1px solid rgba(217,161,59,.16);border-radius:18px;padding:18px}
+#master .c i{font-style:normal;font-size:11px;color:#d9a13b;letter-spacing:1px}
+#master .c b{display:block;font-size:15.5px;margin:6px 0 5px}
+#master .c p{font-size:13px;line-height:1.8;color:#a99d8d}
+#master .about{margin:26px 18px;padding:22px;border-radius:18px;background:#15110d;border-right:3px solid #d9a13b;font-size:14.5px;line-height:1.9;color:#ddd2c3}
+/* ROYAL */
+#royal{font-family:Tajawal,Tahoma,sans-serif;background:#f7fbfe;color:#0e2a3d}
+#royal .rhero{position:relative;padding:58px 20px 46px;text-align:center;background:linear-gradient(180deg,#eaf4fb,#f7fbfe)}
+#royal .rart svg{width:88px;stroke:#1f6f9e;fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+#royal .rart .sp{fill:#bfe0f2;stroke:none}
+#royal .eyebrow{margin-top:14px;font-size:12px;letter-spacing:1.5px;color:#4a7f9e}
+#royal h1{font-size:38px;font-weight:800;letter-spacing:.5px;margin:6px 0 2px;color:#0e2a3d}
+#royal .lead{font-size:15px;color:#356f92;font-weight:500}
+#royal .tag{margin:16px auto 0;max-width:420px;font-size:14.5px;line-height:1.9;color:#4a6478}
+#royal .btns .gh{background:#fff;color:#0e2a3d;border:1px solid #cfe2ee;box-shadow:0 8px 20px -14px rgba(14,42,61,.5)}
+#royal .steps{display:flex;gap:10px;padding:22px 16px 4px}
+#royal .steps div{flex:1;background:#fff;border:1px solid #e3eff7;border-radius:16px;padding:14px 10px;text-align:center;box-shadow:0 14px 30px -26px rgba(14,42,61,.6)}
+#royal .steps i{font-style:normal;display:inline-flex;width:26px;height:26px;border-radius:50%;background:#eaf4fb;color:#1f6f9e;font-size:12.5px;align-items:center;justify-content:center;font-weight:700}
+#royal .steps b{display:block;font-size:13.5px;margin-top:8px}
+#royal .steps p{font-size:11.5px;color:#6f8ea3;margin-top:3px}
+#royal .sec{padding:30px 18px 6px}
+#royal h2{font-size:18px;margin-bottom:16px;text-align:center;color:#0e2a3d}
+#royal .cards{display:grid;gap:11px}
+#royal .c{background:#fff;border:1px solid #e6f1f8;border-radius:16px;padding:16px;box-shadow:0 16px 34px -30px rgba(14,42,61,.55)}
+#royal .c b{font-size:15px}
+#royal .c p{font-size:13px;line-height:1.8;color:#5b778c;margin-top:4px}
+/* shared contact + sticky */
+.contact{padding:26px 18px}
+.contact .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;margin-bottom:9px;font-size:14px}
+#master .contact .row{background:#15110d;border:1px solid rgba(217,161,59,.14)}
+#master .contact .row span{color:#a99d8d;font-size:12.5px}
+#royal .contact .row{background:#fff;border:1px solid #e6f1f8}
+#royal .contact .row span{color:#6f8ea3;font-size:12.5px}
+.sticky{position:sticky;bottom:0;display:flex;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+#master .sticky{background:rgba(13,11,9,.86);border-top:1px solid rgba(217,161,59,.18)}
+#royal .sticky{background:rgba(247,251,254,.92);border-top:1px solid #e3eff7}
+.sticky .b{flex:1}
+#royal .sticky .gh{background:#fff;color:#0e2a3d;border:1px solid #cfe2ee}
+footer{text-align:center;font-size:11px;padding:18px 16px 26px}
+#master footer{color:#6d6355}#royal footer{color:#8aa6b8}
+#idx{padding:30px 18px;font-family:Tajawal,sans-serif}
+#idx a{display:block;padding:16px;border:1px solid #223;border-radius:14px;margin-bottom:10px;background:#121820}
+</style></head>
+<body>
+<div id="idx"><h1 style="font-size:20px;margin-bottom:14px">معاينة النماذج</h1>
+<a href="#master">MASTER food &amp; beverage</a><a href="#royal">Royal Dental</a></div>
+
+<section class="site" id="master">
+  <div class="hero">
+    <div class="glow"></div>
+    <svg class="art" viewBox="0 0 200 200" aria-hidden="true">
+      <circle cx="100" cy="118" r="58"/><circle cx="100" cy="118" r="40"/>
+      <path d="M60 46c8-10 8-18 4-26M100 42c8-10 8-18 4-26M140 46c8-10 8-18 4-26"/>
+    </svg>
+    <div class="eyebrow">مطعم وكافيه · كفر الزيات</div>
+    <h1>MASTER</h1>
+    <div class="lead">أكل شرقي ومشويات وحلويات</div>
+    <p class="tag">مشويات على الفحم، وأكل شرقي على أصوله، وحلويات بتتعمل طازة كل يوم.</p>
+    <div class="btns">
+      <a class="b wa" href="https://wa.me/201000722722">اطلب على واتساب</a>
+      <a class="b gh" href="tel:+201000722722">اتصل</a>
+    </div>
+  </div>
+  <div class="strip"><span>على الفحم</span><span>طازة يومياً</span><span>توصيل للمنطقة</span></div>
+  <div class="sec">
+    <h2>اللي بنقدمه</h2>
+    <div class="cards">
+      <div class="c rv"><i>01</i><b>منيو متنوع</b><p>مشويات، أكل شرقي، ساندوتشات، وحلويات.</p></div>
+      <div class="c rv"><i>02</i><b>توصيل للبيت</b><p>أوردرك يوصلك سخن لحد باب البيت.</p></div>
+      <div class="c rv"><i>03</i><b>حجز طاولات</b><p>احجز لصحابك أو للعيلة قبل ما تيجي.</p></div>
+      <div class="c rv"><i>04</i><b>مناسبات وبوفيهات</b><p>عزومات وبوفيهات بعدد كبير.</p></div>
+    </div>
+  </div>
+  <div class="about rv">
+    <p>مكان تقعد فيه براحتك، للعيلة وللصحاب، وأوردرك يوصلك سخن.</p>
+  </div>
+  <div class="contact">
+    <a class="row" href="https://www.google.com/maps/search/?api=1&query=MASTER+food+%26+beverage&query_place_id=ChIJYQbVMzk19hQR8rZZqJhyFYY"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+    <a class="row" href="tel:+201000722722"><span>تليفون</span><b dir="ltr">+201000722722</b></a>
+    <a class="row" href="https://wa.me/201000722722"><span>واتساب</span><b>ابعت رسالة</b></a>
+  </div>
+  <div class="sticky"><a class="b wa" href="https://wa.me/201000722722">اطلب على واتساب</a><a class="b gh" href="tel:+201000722722">اتصل</a></div>
+  <footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site" id="royal">
+  <div class="rhero">
+    <div class="rart"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 22c14 0 24 9 24 22 0 16-8 22-8 34 0 8-4 14-8 14s-6-6-8-14c-2 8-4 14-8 14s-8-6-8-14c0-12-8-18-8-34 0-13 10-22 24-22z"/><path class="sp" d="M96 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg></div>
+    <div class="eyebrow">عيادة أسنان · كفر الزيات</div>
+    <h1>Royal Dental</h1>
+    <div class="lead">د. مختار خلاف · د. نورهان عماد</div>
+    <p class="tag">كشف وتشخيص وخطة علاج واضحة، وحجز ميعاد في دقيقة.</p>
+    <div class="btns">
+      <a class="b wa" href="https://wa.me/201006061176">احجز على واتساب</a>
+      <a class="b gh" href="tel:+201006061176">اتصل</a>
+    </div>
+  </div>
+  <div class="steps rv">
+    <div><i>١</i><b>احجز</b><p>واتساب أو تليفون</p></div>
+    <div><i>٢</i><b>كشف وتشخيص</b><p>وتوضيح كل حاجة</p></div>
+    <div><i>٣</i><b>خطة علاج</b><p>وخطوات واضحة</p></div>
+  </div>
+  <div class="sec">
+    <h2>خدمات العيادة</h2>
+    <div class="cards">
+      <div class="c rv"><b>كشف واستشارة</b><p>كشف وتشخيص وخطة علاج واضحة.</p></div>
+      <div class="c rv"><b>حشو وعلاج</b><p>حشو تجميلي وعلاج جذور.</p></div>
+      <div class="c rv"><b>تنظيف وتبييض</b><p>تنظيف جير وتبييض الأسنان.</p></div>
+      <div class="c rv"><b>استشارة ومتابعة</b><p>متابعة بعد العلاج ومواعيد منظمة.</p></div>
+    </div>
+  </div>
+  <div class="contact light">
+    <a class="row" href="https://www.google.com/maps/search/?api=1&query=%D8%AF+%D9%85%D8%AE%D8%AA%D8%A7%D8%B1+%D8%AE%D9%84%D8%A7%D9%81+%D8%AF+%D9%86%D9%88%D8%B1%D9%87%D8%A7%D9%86+%D8%B9%D9%85%D8%A7%D8%AF+Royal+Dental&query_place_id=ChIJY-a37vs19hQRNG6y_SPnDpk"><span>العيادة</span><b>كفر الزيات — الغربية</b></a>
+    <a class="row" href="tel:+201006061176"><span>تليفون</span><b dir="ltr">+201006061176</b></a>
+    <a class="row" href="https://wa.me/201006061176"><span>واتساب</span><b>احجز ميعادك</b></a>
+  </div>
+  <div class="sticky"><a class="b wa" href="https://wa.me/201006061176">احجز على واتساب</a><a class="b gh" href="tel:+201006061176">اتصل</a></div>
+  <footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<script>
+function show(){var h=(location.hash||'').replace('#','');var s=document.querySelectorAll('.site'),i=document.getElementById('idx');
+var t=h?document.getElementById(h):null;if(t){i.style.display='none';s.forEach(function(x){x.style.display=(x===t?'block':'none')});window.scrollTo(0,0);}else{i.style.display='block';s.forEach(function(x){x.style.display='none'})}}
+window.addEventListener('hashchange',show);show();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+</script></body></html>
