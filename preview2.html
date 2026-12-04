@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نماذج المواقع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&family=Cairo:wght@400;600;800&family=Rubik:wght@400;600;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0f14;color:#fff;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}
+.site{display:none}
+.b{display:inline-flex;align-items:center;justify-content:center;padding:15px 24px;border-radius:14px;font-weight:700;font-size:15.5px;transition:transform .18s,box-shadow .18s}
+.b:active{transform:scale(.97)}
+.wa{background:#25d366;color:#062110;box-shadow:0 10px 26px -12px rgba(37,211,102,.85)}
+.gh{background:rgba(127,127,127,.14);color:inherit;border:1px solid var(--line)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+.hero{position:relative;padding:56px 20px 44px;text-align:center;overflow:hidden}
+.kicker{font-size:12px;letter-spacing:2px;color:var(--a);opacity:.95}
+h1{font-size:40px;line-height:1.15;margin:10px 0 4px;font-weight:800}
+.sub{font-size:15.5px;opacity:.9}
+.tag{margin:16px auto 0;max-width:430px;font-size:14.5px;line-height:1.95;opacity:.78}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;color:var(--a);font-size:8px;opacity:.85}
+.orn i{display:block;width:44px;height:1px;background:linear-gradient(90deg,transparent,var(--a))}
+.orn i:last-child{background:linear-gradient(90deg,var(--a),transparent)}
+.strip{display:flex;justify-content:space-around;padding:15px 12px;font-size:12.5px;color:var(--a);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec{padding:36px 18px 4px}h2{font-size:19px;margin-bottom:16px;text-align:center}
+.cards{display:grid;gap:11px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:17px}
+.c b{font-size:15.5px}.c p{font-size:13px;line-height:1.8;opacity:.72;margin-top:5px}
+.about{margin:24px 18px;padding:20px;border-radius:var(--r);background:var(--card);border-right:3px solid var(--a);font-size:14.5px;line-height:1.95;opacity:.9}
+.contact{padding:24px 18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 16px;border-radius:14px;margin-bottom:9px;font-size:14px;background:var(--card);border:1px solid var(--line)}
+.row span{font-size:12.5px;opacity:.62}
+.sticky{position:sticky;bottom:0;display:flex;gap:9px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));backdrop-filter:blur(14px);background:var(--stick);border-top:1px solid var(--line)}
+.sticky .b{flex:1;padding:14px 10px;font-size:14.5px;white-space:nowrap}
+footer{text-align:center;font-size:11px;padding:16px 16px 26px;opacity:.45}
+/* variants */
+.va{background:var(--bg);color:var(--fg);font-family:var(--f)}
+.va .hero{background:radial-gradient(120% 90% at 50% 0%,var(--hero),transparent 70%)}
+.vb{background:var(--bg);color:var(--fg);font-family:var(--f)}
+.vb .hero{text-align:right;padding:48px 22px 38px}
+.vb .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(200deg,var(--hero),transparent 62%)}
+.vb h1{font-size:44px;letter-spacing:-.5px;position:relative}
+.vb .kicker,.vb .sub,.vb .tag,.vb .orn,.vb .btns{position:relative}
+.vb .orn{justify-content:flex-start}
+.vb .btns{justify-content:flex-start}
+.vb .cards{grid-template-columns:1fr}
+.vb .c{display:flex;flex-direction:column;gap:2px;border-radius:6px}
+.vc{background:var(--bg);color:var(--fg);font-family:var(--f)}
+.vc .hero{background:var(--hero);border-radius:0 0 34px 34px}
+.vc h1{font-size:42px}
+.vc .c{border-radius:26px;box-shadow:0 18px 40px -32px rgba(0,0,0,.6)}
+.vc .strip{border:0;background:var(--card);margin:0 16px;border-radius:18px;margin-top:-14px;position:relative}
+.vd{background:var(--bg);color:var(--fg);font-family:var(--f)}
+.vd .hero{background:var(--hero)}
+.vd .cards{grid-template-columns:1fr 1fr}
+.vd .c{border-radius:16px;box-shadow:0 16px 34px -30px rgba(0,0,0,.5)}
+.vd h1{font-size:36px}
+@media(max-width:400px){.vd .cards{grid-template-columns:1fr}}
+#idx{padding:28px 18px;font-family:Cairo,sans-serif}
+#idx h1{font-size:20px;margin-bottom:14px}#idx a{display:block;padding:15px;border:1px solid #223040;border-radius:14px;margin-bottom:9px;background:#111922}
+</style></head><body>
+<div id="idx"><h1>النماذج</h1><a href="#saltana">السلطانة</a><a href="#shallal">الشلال</a><a href="#hanky">هانكي بانكي</a><a href="#franko">franko</a><a href="#mix">MiX Crepe</a><a href="#omda">العمدة</a><a href="#wassel">Wassel Care</a><a href="#fitness">Fitness Zone</a></div>
+<section class="site va" id="saltana" style="--a:#7a2f36;--bg:#f7f0e5;--fg:#3b2b23;--card:#fffdf8;--line:#e7d9c5;--f:Amiri,serif;--r:16px;--hero:#efe2cd;--stick:rgba(247,240,229,.92)">
+<div class="hero">
+<div class="kicker">كافيه ومطعم · كفر الزيات</div><h1>السلطانة</h1><div class="sub">قهوة وأكل على مهل</div>
+<p class="tag">قهوة تركي وفرنساوي، فطار شرقي، وأكل بيتي بيتعمل على مهل — وقعدة تفضل فيها براحتك.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201206479718">اطلب على واتساب</a><a class="b gh" href="tel:+201206479718">اتصل</a></div>
+</div>
+<div class="strip"><span>قهوة على أصولها</span><span>فطار شرقي</span><span>جلسات عيلة</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>قهوة ومشروبات</b><p>تركي، فرنساوي، شاي، ومشروبات باردة.</p></div><div class="c rv"><b>فطار وأكل خفيف</b><p>فطار شرقي وساندوتشات.</p></div><div class="c rv"><b>قعدة عيلة</b><p>جلسات داخلية وخارجية.</p></div><div class="c rv"><b>توصيل</b><p>أوردرات التوصيل لمنطقتنا.</p></div></div></div>
+<div class="about rv">مكان هادي تقعد فيه مع صحابك أو العيلة، والقهوة بتتحضر على مهل.</div>
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=Al-+Saltana&query_place_id=ChIJaUxoVxo09hQROBU0Nx7iAhs"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201206479718"><span>تليفون</span><b dir="ltr">+201206479718</b></a>
+<a class="row" href="https://wa.me/201206479718"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201206479718">اطلب على واتساب</a><a class="b gh" href="tel:+201206479718">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site va" id="shallal" style="--a:#d9b45b;--bg:#1a1030;--fg:#f5eeff;--card:#241540;--line:#3a2560;--f:Almarai,sans-serif;--r:18px;--hero:#2c1a52;--stick:rgba(26,16,48,.92)">
+<div class="hero">
+<div class="kicker">كافيه ومطعم وقاعات · كفر الزيات</div><h1>الشلال</h1><div class="sub">مطعم وقاعات مناسبات في مكان واحد</div>
+<p class="tag">كافيه ومطعم طول اليوم، وقاعات جاهزة للأفراح والسبوع والعزومات — كله في مكان واحد.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201017399477">احجز على واتساب</a><a class="b gh" href="tel:+201017399477">اتصل</a></div>
+</div>
+<div class="strip"><span>قاعات مناسبات</span><span>مطعم وكافيه</span><span>حجز القاعة</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>قاعات مناسبات</b><p>أفراح، سبوع، وعزومات.</p></div><div class="c rv"><b>مطعم وكافيه</b><p>أكل ومشروبات طول اليوم.</p></div><div class="c rv"><b>حجز القاعة</b><p>احجز قاعتك وشوف المتاح.</p></div><div class="c rv"><b>توصيل</b><p>أوردرات المطعم.</p></div></div></div>
+<div class="about rv">قاعة تتظبط على مقاس المناسبة، ومطبخ يخدم القاعة والمطعم.</div>
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=%D8%A7%D9%84%D8%B4%D9%84%D8%A7%D9%84+%D9%83%D8%A7%D9%81%D9%8A%D8%A9+%D9%88%D9%85%D8%B7%D8%B9%D9%85+%D9%88%D9%82%D8%A7%D8%B9%D8%A7%D8%AA&query_place_id=ChIJL7LF9Aw09hQR3zGZ-hOQflU"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201017399477"><span>تليفون</span><b dir="ltr">+201017399477</b></a>
+<a class="row" href="https://wa.me/201017399477"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201017399477">احجز على واتساب</a><a class="b gh" href="tel:+201017399477">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vb" id="hanky" style="--a:#7fd8b8;--bg:#0c241e;--fg:#eafff6;--card:#123128;--line:#1d4437;--f:Tajawal,sans-serif;--r:12px;--hero:#14463a;--stick:rgba(12,36,30,.94)">
+<div class="hero">
+<div class="kicker">كافيه · كفر الزيات</div><h1>هانكي بانكي</h1><div class="sub">قهوة مختصة وقعدة هادية</div>
+<p class="tag">إسبريسو وكابتشينو ومشروبات على البارد، وحلويات يومية، ومكان تقعد فيه تشتغل أو تقابل صحابك.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201029906789">اطلب على واتساب</a><a class="b gh" href="tel:+201029906789">اتصل</a></div>
+</div>
+<div class="strip"><span>قهوة مختصة</span><span>حلويات يومية</span><span>جلسات هادية</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>قهوة مختصة</b><p>إسبريسو، كابتشينو، ومشروبات على البارد.</p></div><div class="c rv"><b>حلويات</b><p>تشيز كيك، براوني، وحلويات يومية.</p></div><div class="c rv"><b>جلسات</b><p>قعدة هادية للشغل أو للصحاب.</p></div><div class="c rv"><b>توصيل</b><p>أوردر المشروبات والحلويات.</p></div></div></div>
+
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=%D9%87%D8%A7%D9%86%D9%83%D9%8A+%D8%A8%D8%A7%D9%86%D9%83%D9%8A&query_place_id=ChIJUS8YYA819hQRDcwN2A0UfWw"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201029906789"><span>تليفون</span><b dir="ltr">+201029906789</b></a>
+<a class="row" href="https://wa.me/201029906789"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201029906789">اطلب على واتساب</a><a class="b gh" href="tel:+201029906789">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vb" id="franko" style="--a:#5b8cff;--bg:#0a1526;--fg:#e9f0ff;--card:#101f36;--line:#1c3252;--f:Rubik,sans-serif;--r:6px;--hero:#12294a;--stick:rgba(10,21,38,.94)">
+<div class="hero">
+<div class="kicker">كافيه · كفر الزيات</div><h1>فرانكو كافيه</h1><div class="sub">قهوة، موهيتو، وقعدة بحس مختلف</div>
+<p class="tag">مشروبات باردة وساخنة، سناكس خفيفة، وجلسات مكيفة تقعد فيها براحتك.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201060804077">اطلب على واتساب</a><a class="b gh" href="tel:+201060804077">اتصل</a></div>
+</div>
+<div class="strip"><span>مشروبات</span><span>سناكس</span><span>جلسات مكيفة</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>مشروبات</b><p>قهوة، موهيتو، ومشروبات الطاقة.</p></div><div class="c rv"><b>سناكس</b><p>ساندوتشات وسناكس خفيفة.</p></div><div class="c rv"><b>قعدة</b><p>جلسات داخلية مكيفة.</p></div><div class="c rv"><b>توصيل</b><p>أوردر سريع لمنطقتنا.</p></div></div></div>
+
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=franko+cafe&query_place_id=ChIJ30gzkDg19hQRcgJCnscG9i4"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201060804077"><span>تليفون</span><b dir="ltr">+201060804077</b></a>
+<a class="row" href="https://wa.me/201060804077"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201060804077">اطلب على واتساب</a><a class="b gh" href="tel:+201060804077">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vc" id="mix" style="--a:#c2456e;--bg:#fff6f8;--fg:#3d1f2b;--card:#ffffff;--line:#f6dbe4;--f:Cairo,sans-serif;--r:26px;--hero:linear-gradient(160deg,#ffe3ec,#fff6f8 70%);--stick:rgba(255,246,248,.94)">
+<div class="hero">
+<div class="kicker">كريب وحلويات · كفر الزيات</div><h1>MiX Crepe</h1><div class="sub">كريب حلو وحادق وحلويات</div>
+<p class="tag">كريب نوتيلا ولوتس وفواكه، وكريب حادق بالفراخ والجبن، ووافل — كله بيتعمل على الطلب.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201024015334">اطلب على واتساب</a><a class="b gh" href="tel:+201024015334">اتصل</a></div>
+</div>
+<div class="strip"><span>كريب حلو</span><span>كريب حادق</span><span>وافل وبان كيك</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>كريب حلو</b><p>نوتيلا، لوتس، فواكه وشيكولاتة.</p></div><div class="c rv"><b>كريب حادق</b><p>فراخ، لحوم، وميكسات الجبن.</p></div><div class="c rv"><b>وافل وبان كيك</b><p>حلويات طازة على الطلب.</p></div><div class="c rv"><b>توصيل</b><p>اطلب ووصلك في نفس اليوم.</p></div></div></div>
+
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=MiX+Crepe&query_place_id=ChIJ36EYi1419hQRSFj32MbtPno"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201024015334"><span>تليفون</span><b dir="ltr">+201024015334</b></a>
+<a class="row" href="https://wa.me/201024015334"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201024015334">اطلب على واتساب</a><a class="b gh" href="tel:+201024015334">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vc" id="omda" style="--a:#c0392b;--bg:#fdf6e9;--fg:#33251a;--card:#fffdf7;--line:#efe0c8;--f:Cairo,sans-serif;--r:22px;--hero:linear-gradient(160deg,#ffe9d6,#fdf6e9 72%);--stick:rgba(253,246,233,.94)">
+<div class="hero">
+<div class="kicker">كافيتيريا · كفر الزيات</div><h1>العمدة</h1><div class="sub">ساندوتشات وفطار مصري</div>
+<p class="tag">فول وطعمية وجبن، شاي وقهوة وعصاير، وفطار مصري على أصوله — قريب منك وبيوصلك.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201000661948">اطلب على واتساب</a><a class="b gh" href="tel:+201000661948">اتصل</a></div>
+</div>
+<div class="strip"><span>فطار مصري</span><span>ساندوتشات</span><span>توصيل</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>ساندوتشات</b><p>فول، طعمية، جبن، وميكسات.</p></div><div class="c rv"><b>مشروبات</b><p>شاي، قهوة، وعصاير.</p></div><div class="c rv"><b>فطار</b><p>فطار مصري على أصوله.</p></div><div class="c rv"><b>توصيل</b><p>أوردر سريع للمنطقة.</p></div></div></div>
+
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=Cafeteria+Al+Omda&query_place_id=ChIJFU_ilMw19hQRGtaUPaZ6VdI"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201000661948"><span>تليفون</span><b dir="ltr">+201000661948</b></a>
+<a class="row" href="https://wa.me/201000661948"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201000661948">اطلب على واتساب</a><a class="b gh" href="tel:+201000661948">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vd" id="wassel" style="--a:#0f8a7d;--bg:#f2fbf9;--fg:#123c37;--card:#ffffff;--line:#d8efeb;--f:Cairo,sans-serif;--r:16px;--hero:linear-gradient(180deg,#e2f6f2,#f2fbf9);--stick:rgba(242,251,249,.95)">
+<div class="hero">
+<div class="kicker">مركز رعاية · كفر الزيات</div><h1>Wassel Care +</h1><div class="sub">رعاية ومتابعة وحجز مواعيد</div>
+<p class="tag">خدمات رعاية ومتابعة، حجز مواعيد بسهولة، واستشارة قبل ما تيجي — وكمان خدمة زيارة حسب المنطقة.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201272713057">احجز على واتساب</a><a class="b gh" href="tel:+201272713057">اتصل</a></div>
+</div>
+<div class="strip"><span>حجز مواعيد</span><span>استشارة</span><span>زيارة للبيت</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>خدمات الرعاية</b><p>متابعة وخدمات على حسب حالتك.</p></div><div class="c rv"><b>حجز مواعيد</b><p>احجز ميعادك واتساب في دقيقة.</p></div><div class="c rv"><b>استشارة</b><p>اسأل قبل ما تيجي.</p></div><div class="c rv"><b>زيارة للبيت</b><p>خدمة زيارة حسب المنطقة.</p></div></div></div>
+<div class="about rv">الفريق بيتابع معاك خطوة بخطوة، والمواعيد منظمة عشان متستناش.</div>
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=Wassel+Care+%2B&query_place_id=ChIJfXXwWwA19hQRSOFapZRutAo"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201272713057"><span>تليفون</span><b dir="ltr">+201272713057</b></a>
+<a class="row" href="https://wa.me/201272713057"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201272713057">احجز على واتساب</a><a class="b gh" href="tel:+201272713057">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<section class="site vd" id="fitness" style="--a:#ff6b1a;--bg:#0b0b0c;--fg:#f4f4f5;--card:#151517;--line:#26262a;--f:Tajawal,sans-serif;--r:10px;--hero:linear-gradient(200deg,#2a1206,#0b0b0c 70%);--stick:rgba(11,11,12,.95)">
+<div class="hero">
+<div class="kicker">جيم · كفر الزيات</div><h1>Fitness Zone</h1><div class="sub">جيم مجهز ومدربين واشتراكات</div>
+<p class="tag">أجهزة كارديو وأوزان حرة، تدريب شخصي، واشتراكات شهرية وسنوية على مقاسك.</p><div class="orn"><i></i><span>&#9670;</span><i></i></div>
+<div class="btns"><a class="b wa" href="https://wa.me/201020200003">اشترك على واتساب</a><a class="b gh" href="tel:+201020200003">اتصل</a></div>
+</div>
+<div class="strip"><span>كارديو</span><span>أوزان حرة</span><span>تدريب شخصي</span></div>
+<div class="sec"><h2>خدماتنا</h2><div class="cards"><div class="c rv"><b>اشتراكات</b><p>شهري و٣ شهور وسنوي.</p></div><div class="c rv"><b>تدريب شخصي</b><p>مدرب معاك خطوة بخطوة.</p></div><div class="c rv"><b>كارديو وأوزان</b><p>أجهزة كارديو وأوزان حرة.</p></div><div class="c rv"><b>مواعيد الجيم</b><p>اعرف المواعيد قبل ما تيجي.</p></div></div></div>
+
+<div class="contact">
+<a class="row" href="https://www.google.com/maps/search/?api=1&query=Fitness+Zone+Gym+-+%D9%81%D8%AA%D9%86%D8%B3+%D8%B0%D9%88%D9%86+%D8%AC%D9%8A%D9%85&query_place_id=ChIJc3ReAtw19hQRQ01aqqcJvZc"><span>الموقع</span><b>كفر الزيات — الغربية</b></a>
+<a class="row" href="tel:+201020200003"><span>تليفون</span><b dir="ltr">+201020200003</b></a>
+<a class="row" href="https://wa.me/201020200003"><span>واتساب</span><b>ابعت رسالة</b></a>
+</div>
+<div class="sticky"><a class="b wa" href="https://wa.me/201020200003">اشترك على واتساب</a><a class="b gh" href="tel:+201020200003">اتصل</a></div>
+<footer>نموذج تصميم — VIZORA Creative Media</footer>
+</section>
+<script>function show(){var h=(location.hash||'').replace('#',''),s=document.querySelectorAll('.site'),i=document.getElementById('idx'),t=h?document.getElementById(h):null;
+if(t){i.style.display='none';s.forEach(function(x){x.style.display=(x===t?'block':'none')});window.scrollTo(0,0)}else{i.style.display='block';s.forEach(function(x){x.style.display='none'})}}
+window.addEventListener('hashchange',show);show();
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)})})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});</script></body></html>
