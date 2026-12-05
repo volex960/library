@@ -33,16 +33,20 @@ h1{font-size:19px;margin:0 0 2px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
 .tag{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#1d2b39;color:#9fb4c7;border:1px solid #26374a}
 .tag.cat{color:#8fd7ff;border-color:#264a63}
-.tick{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#1d2b39;border:1px solid #2c3f52;color:#5f7a91;font-size:17px;line-height:1;cursor:pointer}
+.tick{flex:0 0 auto;min-width:66px;height:36px;padding:0 10px;border-radius:99px;background:#1d2b39;border:1px solid #2c3f52;color:#7d95a9;font-size:12.5px;font-family:inherit;line-height:1;cursor:pointer}
+.tick span{font-size:12px}
 .tick[aria-pressed="true"]{background:#25d366;border-color:#25d366;color:#08130c;font-weight:700}
 .msgbox{margin:10px 0 10px}
-.msgtext{font-size:13px;color:#b9c9d8;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;background:#121d28;border:1px solid #1e2c3a;border-radius:10px;padding:9px 11px}
-.msgtext.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.msgtext{position:relative;font-size:13px;color:#b9c9d8;white-space:pre-wrap;word-break:break-word;max-height:74px;overflow:hidden;background:#121d28;border:1px solid #1e2c3a;border-radius:10px;padding:9px 11px;line-height:1.65}
+.msgtext::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(to top,#121d28 20%,rgba(18,29,40,0));pointer-events:none}
+.msgtext.open{max-height:none;overflow:visible}
+.msgtext.open::after{display:none}
 .more{background:none;border:0;color:#7fb2d6;font-size:12.5px;padding:6px 0 0;font-family:inherit;cursor:pointer}
 .btn{display:block;text-align:center;background:#25d366;color:#08130c;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:12px;min-height:50px;line-height:22px}
 .btn:active{transform:scale(.99)}
 .card.sent{opacity:.55;border-color:#25d366}
 .card.sent .btn{background:#2b3a4a;color:#8ea3b8}
+header.compact .sub,header.compact .filters,header.compact .row2{display:none}
 .empty{text-align:center;color:#8ea3b8;font-size:14px;padding:40px 10px}
 footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-height:1.8}
 </style>
@@ -71,7 +75,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">مطعم مشاوى</div>
       <div class="tags"><span class="tag cat">مطعم مشويات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m16">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 المشاوي أصعب حاجة تتشترى من غير ما حد يشمها، فالفيديو هو اللي بيعمل الشغل ده. بعمل فيديو ٢٠ ثانية للطبق وهو بيتقطع على الجريل، جاهز للريلز.
@@ -85,7 +89,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">علاء الدين برجر وحلويات</div>
       <div class="tags"><span class="tag cat">مطعم وحلويات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m17">أهلاً، أنا أحمد من VIZORA Creative Media.
 برجر وحلويات في نفس المكان = محتوى كتير يتعمل منه ريلز. أقدر أعملك ٨ ريلز في الشهر من فيديوهاتكم بـ٢٠٠٠ جنيه، أو ٣٠٠ للريل الواحد.
@@ -99,7 +103,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">آيس رول</div>
       <div class="tags"><span class="tag cat">كافيه آيس كريم</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m0">مساء الخير، أنا أحمد من VIZORA Creative Media في كفر الزيات.
 آيس رول بيعتمد على شكل الطلب قبل الطعم، وده بالظبط اللي الفيديو بيعمله. بعمل فيديو إعلاني قصير بالـAI للكافيهات (٢٠-٣٠ ثانية) يوضح المنيو والطلبات، جاهز للريلز والستوري.
@@ -114,7 +118,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">Gym Fitness (كابتن وسام)</div>
       <div class="tags"><span class="tag cat">جيم</span><span class="tag area">كفر الزيات - الطالبية</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m1">السلام عليكم كابتن وسام، أنا أحمد من VIZORA Creative Media.
 الجيمات في كفر الزيات بتتنافس على نفس العميل، والفرق بيبان في الريلز. أقدر آخد الفيديوهات اللي بتتصور في الجيم وأطلعلك منها ٨ ريلز في الشهر (كوت وهوك وكابشن) بـ٢٠٠٠ جنيه، أو ٣٠٠ جنيه للريل الواحد.
@@ -128,7 +132,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">Whity Dental Clinic (د. آية خيري)</div>
       <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m2">أهلاً دكتورة آية، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 مرضى الأسنان بيتأخروا عن الحجز لأنهم مش عارفين الخطوات. بعمل فيديو شرح قصير بالـAI (٢٠-٣٠ ثانية) عن الكشف والتنظيف والتقويم بشكل مطمن، يشتغل على صفحة العيادة والواتساب.
@@ -143,7 +147,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">Zahran Dental Clinic</div>
       <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m3">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 عيادة زهران معروفة في كفر الزيات، بس اللي بيوصل للمريض الجديد غالباً صورة أو فيديو. بعمل إعلان فيديو قصير بالـAI للعيادات، بيوضح الخدمة والمواعيد في نص دقيقة، وجاهز للستوري والريلز.
@@ -158,7 +162,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">صيدلية كشك</div>
       <div class="tags"><span class="tag cat">صيدلية</span><span class="tag area">كفر الزيات - شارع الجيش</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m20">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 صيدلية في شارع الجيش، والحركة هناك عالية. فيديو قصير بيوضح خدمة التوصيل والمواعيد وأرقام الطلب، بيوفر على الصيدلي نفس الأسئلة كل يوم.
@@ -172,7 +176,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">مركز تجميل سنيوريتا</div>
       <div class="tags"><span class="tag cat">مركز تجميل</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m18">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 مراكز التجميل بتتباع بالنتيجة قبل السعر. بعمل فيديو قصير للخدمات والعروض، ٢٠-٣٠ ثانية، جاهز للستوري والريلز.
@@ -187,7 +191,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">مركز مفهوم جديد للتجميل والتخسيس</div>
       <div class="tags"><span class="tag cat">مركز تجميل وتخسيس</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m19">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 التخسيس والتجميل سوقه في كفر الزيات كبير، واللي بيشرح البرنامج ببساطة هو اللي بياخد العميل. بعمل فيديو قصير يشرح البرنامج والمواعيد في نص دقيقة.
@@ -201,7 +205,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">كوافير موناليزا</div>
       <div class="tags"><span class="tag cat">كوافير</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m32">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 الكوافير بيتباع بالشكل، والشكل بيتصوّر. بعمل فيديو قصير للخدمات والعروض (عرايس، صبغات، تسريحات) ٢٠-٣٠ ثانية، جاهز للستوري.
@@ -215,7 +219,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">كوافير الجميلات</div>
       <div class="tags"><span class="tag cat">كوافير</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m33">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 عرايس الصيف بيحجزوا بدري، واللي بيشوف الشغل الأول هو اللي بيحجز. فيديو قصير لشغل الكوافير في نص دقيقة، جاهز للفيسبوك والستوري.
@@ -229,7 +233,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">لافلى</div>
       <div class="tags"><span class="tag cat">ملابس</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m23">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 محلات الملابس بتعتمد على الريلز والستوري أكتر من أي إعلان مدفوع. بعمل فيديو قصير للمجموعة الجديدة أو العرض، ٢٠-٣٠ ثانية.
@@ -243,7 +247,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">الجميعى</div>
       <div class="tags"><span class="tag cat">ملابس</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m24">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 المحل اللي بيبيع في كفر الزيات محتاج يوصل للناس اللي برة الشارع. فيديو قصير للموديلات الجديدة، جاهز للفيسبوك والستوري، ٢٠-٣٠ ثانية.
@@ -257,7 +261,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">الامل للسيارات</div>
       <div class="tags"><span class="tag cat">معرض سيارات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m25">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 العربية بتتباع أسرع لما يبقى ليها فيديو قصير يوضح الموديل والكيلومترات والسعر. بعمل فيديو ٢٠-٣٠ ثانية لكل عربية، جاهز للواتساب وفيسبوك.
@@ -271,7 +275,7 @@ footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-hei
       <div class="name">Top Car</div>
       <div class="tags"><span class="tag cat">معرض سيارات</span><span class="tag area">كفر الزيات - طريق مصر إسكندرية الزراعي</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m26">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 Top Car على الزراعي بجوار كافيتريا سحر، والمكان بيجيب ماشي كتير، بس الفيديو بيجيب اللي بيدور. فيديو قصير للعربية اللي عايز تبيعها أسرع.
@@ -285,7 +289,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">الميكانيكى لخدمات السيارات</div>
       <div class="tags"><span class="tag cat">ورشة سيارات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m27">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 الورشة اللي ليها فيديو بتوضح شغلها بتاخد ثقة أسرع من غيرها. بعمل فيديو قصير عن الخدمات (صيانة، كهرباء، تكييف) في نص دقيقة.
@@ -299,7 +303,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">تك تكا</div>
       <div class="tags"><span class="tag cat">ورشة وخدمات سيارات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m28">مساء الخير، أنا أحمد من VIZORA Creative Media.
 خدمة السيارات في كفر الزيات بتيجي بالكلام الحلو والفيديو. فيديو ٢٠-٣٠ ثانية يوضح الخدمة والأسعار والمواعيد، جاهز للفيسبوك والواتساب.
@@ -313,7 +317,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">Casa Mobilia / بيت الأثاث</div>
       <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">كفر الزيات - الدلجمون</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m22">مساء الخير، أنا أحمد من VIZORA Creative Media.
 بيت الأثاث في الدلجمون، وعميل الدلجمون والزيات مش بيشوف المعرض غير لما يعدي. فيديو قصير لغرفة كاملة أو موديل جديد بيوصل للعميل قبل ما يتحرك من بيته.
@@ -327,7 +331,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">نور الرحمن للإستثمار العقاري</div>
       <div class="tags"><span class="tag cat">عقارات</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m31">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 الوحدة اللي ليها فيديو جولة بتتباع أسرع، لأن العميل بيشوف قبل ما يتعب. بعمل فيديو ٢٠-٣٠ ثانية للوحدة (المساحة، الغرف، السعر، الموقع).
@@ -341,7 +345,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">El Khalifa Palace</div>
       <div class="tags"><span class="tag cat">قاعة مناسبات / فندق</span><span class="tag area">كفر الزيات - قبل مدخل البلد</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m4">مساء الخير، أنا أحمد من VIZORA Creative Media في كفر الزيات.
 قاعات الأفراح بتتحجز بالسنة، واللي بيشوف الفيديو الأول هو اللي بيسأل. بعمل فيديو قصير بالـAI يعرض القاعة والتجهيزات بشكل جاهز للمناسبات، ٢٠-٣٠ ثانية.
@@ -356,7 +360,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">قاعات باريس</div>
       <div class="tags"><span class="tag cat">قاعة أفراح</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m21">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 المعارض والفرح بيتحجزوا بالسنة، والفيلم القصير هو اللي بيفرّق. بعمل فيديو ٢٠-٣٠ ثانية للقاعة والمدخل والترابيزات بشكل يخلي الناس تسأل على المتاح.
@@ -370,7 +374,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">Lovely Kids Academy</div>
       <div class="tags"><span class="tag cat">حضانة وأكاديمية</span><span class="tag area">كفر الزيات - ولعة القديم</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m29">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 الأهالي بيدوروا على الحضانة قبل بداية العام، والفيلم القصير بيطمنهم أكتر من الصور. بعمل فيديو ٢٠-٣٠ ثانية عن المكان والأنشطة والمواعيد.
@@ -384,7 +388,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">First step</div>
       <div class="tags"><span class="tag cat">حضانة</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m30">أهلاً، أنا أحمد من VIZORA Creative Media.
 التسجيل في الحضانات بيتحسم باللي بيشوفه الأب قبل ما يزور. فيديو قصير بيوضح المكان والأنشطة والمدرسين، جاهز للستوري والواتساب.
@@ -398,7 +402,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">شركة الشرف للسياحة</div>
       <div class="tags"><span class="tag cat">سياحة وسفر</span><span class="tag area">كفر الزيات</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m5">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
 شغل مكاتب السياحة موسمي، والعرض لازم يظهر بسرعة قبل ما الحجز يقفل. بعمل فيديو إعلاني قصير بالـAI لأي عرض (عمرة، رحلة، تذاكر) في نص دقيقة، جاهز للواتساب وفيسبوك.
@@ -413,7 +417,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">فات بوي</div>
       <div class="tags"><span class="tag cat">مطعم</span><span class="tag area">المحلة الكبرى - شارع المطاعم</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m6">أهلاً، أنا أحمد من VIZORA Creative Media.
 فات بوي في شارع المطاعم، والمنافسة هناك على الصورة. بعمل فيديو قصير بالـAI للبرجر والبيتزا يبان فيه الطلب شهي من أول ثانية، جاهز للريلز والستوري.
@@ -428,7 +432,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">أكلة سمك</div>
       <div class="tags"><span class="tag cat">مطعم أسماك</span><span class="tag area">المحلة الكبرى - مصطفى كامل</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m8">السلام عليكم، أنا أحمد من VIZORA Creative Media.
 أكلة سمك في مصطفى كامل، والسمك أصلاً بيتصوّر حلو. أقدر آخد فيديوهات قصيرة من عندكم وأطلعلك ريلز جاهزة (كوت، كابشن، صوت) بـ٣٠٠ جنيه للريل، أو ٨ ريلز في الشهر بـ٢٠٠٠.
@@ -442,7 +446,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">هان-إس ريستورانت آند كافيه</div>
       <div class="tags"><span class="tag cat">مطعم وكافيه</span><span class="tag area">المحلة الكبرى</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m9">أهلاً، أنا أحمد من VIZORA Creative Media.
 الكافيهات في المحلة بتعتمد على الستوري والريلز أكتر من أي إعلان مدفوع. بعمل فيديو قصير بالـAI لطاولة الفطار أو المشروبات، ٢٠-٣٠ ثانية، جاهز للنشر.
@@ -457,7 +461,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">حلواني أوبرا</div>
       <div class="tags"><span class="tag cat">حلويات وكافيه</span><span class="tag area">المحلة الكبرى - البحر</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m7">مساء الخير، أنا أحمد من VIZORA Creative Media بالمحلة.
 أوبرا اسم قديم والناس بتعرفه، بس الجيل الجديد بيتحرك بالريلز. بعمل فيديوهات قصيرة للحلويات والمناسبات (٢٠-٣٠ ثانية) بشكل يفتح النفس.
@@ -472,7 +476,7 @@ Top Car على الزراعي بجوار كافيتريا سحر، والمكا�
       <div class="name">FORMA GYM &amp; SPA</div>
       <div class="tags"><span class="tag cat">جيم وسبا</span><span class="tag area">المحلة الكبرى - ميدان الشون</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m10">السلام عليكم كابتن، أنا أحمد من VIZORA Creative Media.
 FORMA في ميدان الشون، والجيمات هناك كتير. الفرق اللي بيجيب عميل جديد هو فيديو واحد قوي. بعمل إعلان قصير بالـAI للجيم (٢٠-٣٠ ثانية) عن الاشتراك والمدربين والمواعيد.
@@ -487,7 +491,7 @@ FORMA في ميدان الشون، والجيمات هناك كتير. الفر�
       <div class="name">مركز وايتي للأسنان (د. عبد الفتاح فتحي)</div>
       <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">المحلة الكبرى</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m11">مساء الخير دكتور، أنا أحمد من VIZORA Creative Media بالمحلة.
 مركز وايتي بيعمل تقويم وزراعة، والمريض قبل ما يحجز بيدور على شرح بسيط. بعمل فيديو قصير بالـAI يشرح الخطوات والمواعيد في نص دقيقة، جاهز للعيادة والواتساب.
@@ -501,7 +505,7 @@ FORMA في ميدان الشون، والجيمات هناك كتير. الفر�
       <div class="name">عيادة د. معاذ السيد</div>
       <div class="tags"><span class="tag cat">عيادة أسنان وتجميل</span><span class="tag area">المحلة الكبرى</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m12">السلام عليكم دكتور معاذ، أنا أحمد من VIZORA Creative Media.
 عيادات التجميل وزراعة الأسنان بتحتاج فيديو بيطمن المريض قبل ما ييجي. بعمل فيديو قصير بالـAI (٢٠-٣٠ ثانية) عن الحالة والنتيجة والمواعيد، جاهز للستوري.
@@ -516,7 +520,7 @@ FORMA في ميدان الشون، والجيمات هناك كتير. الفر�
       <div class="name">موبليات نصر للأثاث</div>
       <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">المحلة الكبرى</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m13">أهلاً، أنا أحمد من VIZORA Creative Media بالمحلة.
 الأثاث بيتشترى بالعين، بس الفيديو هو اللي بيخلي العميل ييجي للمعرض. بعمل فيديو قصير يعرض غرفة كاملة أو موديل جديد في نص دقيقة، جاهز لصفحتكم والواتساب.
@@ -531,7 +535,7 @@ FORMA في ميدان الشون، والجيمات هناك كتير. الفر�
       <div class="name">المنياوى للموبيليات</div>
       <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">المحلة الكبرى - عزبة البهلوان</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m14">مساء الخير، أنا أحمد من VIZORA Creative Media.
 المنياوى اسم بيتباع في عزبة البهلوان، والمشكلة إن اللي برة المنطقة مش شايف الشغل. فيديو قصير لغرفة أو موديل بيوصل لعميل أبعد من المحلة.
@@ -546,7 +550,7 @@ FORMA في ميدان الشون، والجيمات هناك كتير. الفر�
       <div class="name">تسويق عقارات المحلة (م. مجد عوض الله)</div>
       <div class="tags"><span class="tag cat">عقارات</span><span class="tag area">المحلة الكبرى</span></div>
     </div>
-    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
   </div>
   <div class="msgbox"><div class="msgtext" id="m15">السلام عليكم م. مجد، أنا أحمد من VIZORA Creative Media.
 الشقة بتتباع أسرع لما يبقى ليها فيديو جولة قصير. بعمل فيديو ٢٠-٣٠ ثانية لأي وحدة (الغرف، المساحة، السعر، الموقع) جاهز للواتساب وفيسبوك.
@@ -614,6 +618,8 @@ document.getElementById('cities').addEventListener('click',function(ev){
   document.querySelectorAll('#cities .chip[data-f="city"],#cities .chip[data-f="allarea"]').forEach(function(x){x.classList.toggle('on',x===b);});
   render();
 });
+var hd=document.querySelector('header');
+window.addEventListener('scroll',function(){hd.classList.toggle('compact',window.scrollY>140);},{passive:true});
 render();
 </script>
 </body>
