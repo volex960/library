@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>قايمة عملاء واتساب — الخليج — VIZORA</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%}
+body{overflow-x:clip;margin:0;background:#0f1720;color:#e8eef5;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:0 12px 40px;font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:9;background:#0f1720;padding:12px 0 10px;border-bottom:1px solid #23323f;margin:0 -12px;padding-right:12px;padding-left:12px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:#8ea3b8;font-size:12.5px;margin-bottom:10px}
+.count{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9d6e2;margin-bottom:8px;flex-wrap:wrap}
+.count b{color:#25d366;font-size:16px}
+.bar{height:6px;background:#1b2836;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:#25d366;transition:width .25s}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#17222e;border:1px solid #23323f;color:#c9d6e2;border-radius:99px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:#25d366;border-color:#25d366;color:#08130c;font-weight:700}
+.row2{display:flex;gap:6px;overflow-x:auto;padding:6px 0 0;scrollbar-width:none}
+.row2::-webkit-scrollbar{display:none}
+.hide{display:none!important}
+.card{background:#17222e;border:1px solid #23323f;border-radius:14px;padding:12px;margin-top:10px}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#1f6feb;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.info{flex:1 1 auto;min-width:0}
+.name{font-size:15.5px;font-weight:600;word-break:break-word}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#1d2b39;color:#9fb4c7;border:1px solid #26374a}
+.tag.cat{color:#8fd7ff;border-color:#264a63}
+.tick{flex:0 0 auto;min-width:66px;height:36px;padding:0 10px;border-radius:99px;background:#1d2b39;border:1px solid #2c3f52;color:#7d95a9;font-size:12.5px;font-family:inherit;line-height:1;cursor:pointer}
+.tick span{font-size:12px}
+.tick[aria-pressed="true"]{background:#25d366;border-color:#25d366;color:#08130c;font-weight:700}
+.msgbox{margin:10px 0 10px}
+.msgtext{position:relative;font-size:13px;color:#b9c9d8;white-space:pre-wrap;word-break:break-word;max-height:88px;overflow:hidden;background:#121d28;border:1px solid #1e2c3a;border-radius:10px;padding:9px 11px;line-height:1.65}
+.msgtext::after{content:"";position:absolute;left:0;right:0;bottom:0;height:20px;background:linear-gradient(to top,#121d28,rgba(18,29,40,0));pointer-events:none}
+.msgtext.open{max-height:none;overflow:visible}
+.msgtext.open::after{display:none}
+.more{background:none;border:0;color:#7fb2d6;font-size:12.5px;padding:6px 0 0;font-family:inherit;cursor:pointer}
+.btn{display:block;text-align:center;background:#25d366;color:#08130c;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:12px;min-height:50px;line-height:22px}
+.btn:active{transform:scale(.99)}
+.card.sent{opacity:.55;border-color:#25d366}
+.card.sent .btn{background:#2b3a4a;color:#8ea3b8}
+header.compact .sub,header.compact .filters,header.compact .row2{display:none}
+.empty{text-align:center;color:#8ea3b8;font-size:14px;padding:40px 10px}
+footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-height:1.8}
+.offer-note{background:#14251c;border:1px solid #2b5c40;border-radius:10px;padding:9px 11px;font-size:12.5px;color:#d3ecdd;margin:0 0 10px;line-height:1.55}
+.offer-note b{color:#25d366}
+</style>
+</head>
+<body>
+<header>
+  <h1>قايمة عملاء واتساب — الخليج</h1>
+  <div class="sub">دوس الزر الأخضر ← واتساب يفتح والرسالة مكتوبة ← دوس إرسال وارجع. علّم ✓ على اللي بعتّه.</div>
+  <div class="offer-note">كل الأسعار في الرسائل <b>بالدولار</b>، وهي أسعار <b>عرض أول 5 عملاء</b>. بعد أول 5 عملاء السعر بيرجع أعلى، وأحمد بيقول الرقم قبل ما يبدأ الشغل.</div>
+  <div class="count"><span>فاضل <b id="left">14</b> من <span id="total">14</span></span><span id="sentnote" class="muted"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="filters" id="cats">
+    <button class="chip on" data-f="all" type="button">الكل</button>
+    <button class="chip" data-f="cat" data-v="مطاعم" type="button">مطاعم</button><button class="chip" data-f="cat" data-v="كافيهات وحلويات" type="button">كافيهات وحلويات</button><button class="chip" data-f="cat" data-v="جيم" type="button">جيم</button><button class="chip" data-f="cat" data-v="عيادات" type="button">عيادات</button><button class="chip" data-f="cat" data-v="صيدلية" type="button">صيدلية</button><button class="chip" data-f="cat" data-v="تجميل وكوافير" type="button">تجميل وكوافير</button><button class="chip" data-f="cat" data-v="ملابس" type="button">ملابس</button><button class="chip" data-f="cat" data-v="سيارات" type="button">سيارات</button><button class="chip" data-f="cat" data-v="أثاث" type="button">أثاث</button><button class="chip" data-f="cat" data-v="عقارات" type="button">عقارات</button><button class="chip" data-f="cat" data-v="قاعات ومناسبات" type="button">قاعات ومناسبات</button><button class="chip" data-f="cat" data-v="حضانات" type="button">حضانات</button><button class="chip" data-f="cat" data-v="سياحة وسفر" type="button">سياحة وسفر</button>
+  </div>
+  <div class="row2" id="cities">
+    <button class="chip on" data-f="allarea" type="button">كل المناطق</button>
+    <button class="chip" data-f="city" data-v="دبي" type="button">دبي</button><button class="chip" data-f="city" data-v="الدوحة" type="button">الدوحة</button><button class="chip" data-f="city" data-v="أبو ظبي" type="button">أبو ظبي</button><button class="chip" data-f="city" data-v="الرياض" type="button">الرياض</button><button class="chip" data-f="city" data-v="الدمام" type="button">الدمام</button>
+    <button class="chip" id="hidesent" data-f="hide" type="button">اخفي اللي اتبعت</button>
+  </div>
+</header>
+<main id="list">
+<article class="card" data-i="100" data-cat="مطعم إيراني" data-city="دبي" data-phone="+971526443756">
+  <div class="top">
+    <span class="num">35</span>
+    <div class="info">
+      <div class="name">ريفاس — مطعم إيراني</div>
+      <div class="tags"><span class="tag cat">مطعم إيراني</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m100">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI للمطاعم — دقيقة واحدة تعرض الأطباق والجلسة، جاهزة للريلز والستوري.
+عرض أول 5 عملاء: 30 دولار للفيديو، 3 فيديوهات 75 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك نماذج شغلي هنا؟</div><button class="more" type="button" data-target="m100">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971526443756?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85%20%E2%80%94%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%D8%AA%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D9%82%20%D9%88%D8%A7%D9%84%D8%AC%D9%84%D8%B3%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2%20%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%20%D8%B4%D8%BA%D9%84%D9%8A%20%D9%87%D9%86%D8%A7%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="101" data-cat="وجبات اشتراك" data-city="دبي" data-phone="+971501934537">
+  <div class="top">
+    <span class="num">36</span>
+    <div class="info">
+      <div class="name">Choode</div>
+      <div class="tags"><span class="tag cat">وجبات اشتراك</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m101">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديوهات قصيرة بالـAI لخدمات الاشتراك في الأكل — تعرض الخطة والوجبة اليومية في 20 ثانية.
+عرض أول 5 عملاء: 30 دولار للفيديو، 3 فيديوهات 75 دولار، ومونتاج شورت 10 دولار. بعد أول 5 عملاء السعر بيرجع أعلى.
+تحب أبعتهولك؟</div><button class="more" type="button" data-target="m101">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971501934537?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D9%81%D9%8A%20%D8%A7%D9%84%D8%A3%D9%83%D9%84%20%E2%80%94%20%D8%AA%D8%B9%D8%B1%D8%B6%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A9%20%D9%88%D8%A7%D9%84%D9%88%D8%AC%D8%A8%D8%A9%20%D8%A7%D9%84%D9%8A%D9%88%D9%85%D9%8A%D8%A9%20%D9%81%D9%8A%2020%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89.%0A%D8%AA%D8%AD%D8%A8%20%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="102" data-cat="شركة سياحة وسفر" data-city="الدوحة" data-phone="+97433339578">
+  <div class="top">
+    <span class="num">37</span>
+    <div class="info">
+      <div class="name">Al Annabi Tourism</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">الدوحة</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m102">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI لشركات السياحة — يلمّ العروض والوجهات في دقيقة، وينزل على إنستجرام وتيك توك.
+عرض أول 5 عملاء: 30 دولار للفيديو، 3 فيديوهات 75 دولار، وموقع صفحة واحدة 60 دولار، وإدارة محتوى شهرية 90 دولار. بعد أول 5 عملاء السعر بيرجع أعلى.
+أبعتهولك نموذج؟</div><button class="more" type="button" data-target="m102">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/97433339578?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%E2%80%94%20%D9%8A%D9%84%D9%85%D9%91%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D9%88%D8%A7%D9%84%D9%88%D8%AC%D9%87%D8%A7%D8%AA%20%D9%81%D9%8A%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C%20%D9%88%D9%8A%D9%86%D8%B2%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A5%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85%20%D9%88%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D9%85%D8%AD%D8%AA%D9%88%D9%89%20%D8%B4%D9%87%D8%B1%D9%8A%D8%A9%2090%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="103" data-cat="شركة سياحة وسفر" data-city="الدوحة" data-phone="+97433485678">
+  <div class="top">
+    <span class="num">38</span>
+    <div class="info">
+      <div class="name">Fly Rayan Travel & Tours</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">الدوحة</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m103">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديوهات ترويجية بالـAI لعروض السفر — الوجهة والسعر والمدة في 30 ثانية، جاهزة للنشر.
+عرض أول 5 عملاء: 30 دولار للفيديو، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى.
+تحب تشوف نماذج؟</div><button class="more" type="button" data-target="m103">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/97433485678?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D8%AA%D8%B1%D9%88%D9%8A%D8%AC%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%B3%D9%81%D8%B1%20%E2%80%94%20%D8%A7%D9%84%D9%88%D8%AC%D9%87%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%A9%20%D9%81%D9%8A%2030%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D9%86%D8%B4%D8%B1.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89.%0A%D8%AA%D8%AD%D8%A8%20%D8%AA%D8%B4%D9%88%D9%81%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="109" data-cat="شركة سياحة وسفر" data-city="دبي" data-phone="+971567857293">
+  <div class="top">
+    <span class="num">44</span>
+    <div class="info">
+      <div class="name">LC Luxury Travel</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m109">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI لرحلات السفر الفاخرة — بدون تصوير، إحساس سينمائي وجاهز للنشر.
+عرض أول 5 عملاء: 30 دولار للفيديو، 3 فيديوهات 75 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى.
+تحب أبعتهولك نمونة؟</div><button class="more" type="button" data-target="m109">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971567857293?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%81%D8%B1%20%D8%A7%D9%84%D9%81%D8%A7%D8%AE%D8%B1%D8%A9%20%E2%80%94%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%D8%8C%20%D8%A5%D8%AD%D8%B3%D8%A7%D8%B3%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%20%D9%88%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D9%86%D8%B4%D8%B1.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89.%0A%D8%AA%D8%AD%D8%A8%20%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D9%88%D9%86%D8%A9%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="200" data-cat="شركة سياحة وسفر" data-city="أبو ظبي" data-phone="+971522770886">
+  <div class="top">
+    <span class="num">45</span>
+    <div class="info">
+      <div class="name">Direction Travels</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">أبو ظبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m200">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI لشركات السياحة — الوجهة والعرض في 30 ثانية، جاهز للريلز والتيك توك.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك نماذج شغلي؟</div><button class="more" type="button" data-target="m200">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971522770886?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B4%D8%B1%D9%83%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%E2%80%94%20%D8%A7%D9%84%D9%88%D8%AC%D9%87%D8%A9%20%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%20%D9%81%D9%8A%2030%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2%20%D9%88%D8%A7%D9%84%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%20%D8%B4%D8%BA%D9%84%D9%8A%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="201" data-cat="رحلات وسفاري" data-city="دبي" data-phone="+971568003993">
+  <div class="top">
+    <span class="num">46</span>
+    <div class="info">
+      <div class="name">Book Tours in Dubai</div>
+      <div class="tags"><span class="tag cat">رحلات وسفاري</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m201">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI لرحلات السفاري — الصحراء والكامب في دقيقة واحدة، جاهزة للنشر على السوشيال.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+تحب أشوفك نماذج؟</div><button class="more" type="button" data-target="m201">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971568003993?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%81%D8%A7%D8%B1%D9%8A%20%E2%80%94%20%D8%A7%D9%84%D8%B5%D8%AD%D8%B1%D8%A7%D8%A1%20%D9%88%D8%A7%D9%84%D9%83%D8%A7%D9%85%D8%A8%20%D9%81%D9%8A%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D9%86%D8%B4%D8%B1%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B3%D9%88%D8%B4%D9%8A%D8%A7%D9%84.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%AA%D8%AD%D8%A8%20%D8%A3%D8%B4%D9%88%D9%81%D9%83%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="202" data-cat="شاليهات" data-city="الدمام" data-phone="+966503333767">
+  <div class="top">
+    <span class="num">47</span>
+    <div class="info">
+      <div class="name">شاليهات فوز</div>
+      <div class="tags"><span class="tag cat">شاليهات</span><span class="tag area">الدمام</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m202">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI للشاليهات — المسبح والجلسة والغرف في دقيقة، تنزل على إنستجرام وتيك توك وتجيب حجوزات.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك؟</div><button class="more" type="button" data-target="m202">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/966503333767?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%84%D8%B4%D8%A7%D9%84%D9%8A%D9%87%D8%A7%D8%AA%20%E2%80%94%20%D8%A7%D9%84%D9%85%D8%B3%D8%A8%D8%AD%20%D9%88%D8%A7%D9%84%D8%AC%D9%84%D8%B3%D8%A9%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D9%81%20%D9%81%D9%8A%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C%20%D8%AA%D9%86%D8%B2%D9%84%20%D8%B9%D9%84%D9%89%20%D8%A5%D9%86%D8%B3%D8%AA%D8%AC%D8%B1%D8%A7%D9%85%20%D9%88%D8%AA%D9%8A%D9%83%20%D8%AA%D9%88%D9%83%20%D9%88%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%AD%D8%AC%D9%88%D8%B2%D8%A7%D8%AA.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="203" data-cat="شاليهات" data-city="الرياض" data-phone="+966555449587">
+  <div class="top">
+    <span class="num">48</span>
+    <div class="info">
+      <div class="name">شاليهات لؤلؤة نمار</div>
+      <div class="tags"><span class="tag cat">شاليهات</span><span class="tag area">الرياض</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m203">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديوهات قصيرة بالـAI للشاليهات — جولة في الوحدة والمسبح في 20 ثانية، جاهزة للريلز والستوري.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+تحب أبعتهولك نماذج؟</div><button class="more" type="button" data-target="m203">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/966555449587?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%84%D8%B4%D8%A7%D9%84%D9%8A%D9%87%D8%A7%D8%AA%20%E2%80%94%20%D8%AC%D9%88%D9%84%D8%A9%20%D9%81%D9%8A%20%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A8%D8%AD%20%D9%81%D9%8A%2020%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2%20%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%AA%D8%AD%D8%A8%20%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="204" data-cat="شركة سياحة وسفر" data-city="دبي" data-phone="+971507864014">
+  <div class="top">
+    <span class="num">49</span>
+    <div class="info">
+      <div class="name">ون دبي تورز</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m204">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI للجولات السياحية — كل جولة في 30 ثانية مع السعر، جاهزة للنشر.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك نموذج؟</div><button class="more" type="button" data-target="m204">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971507864014?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%84%D8%AC%D9%88%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%E2%80%94%20%D9%83%D9%84%20%D8%AC%D9%88%D9%84%D8%A9%20%D9%81%D9%8A%2030%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%20%D9%85%D8%B9%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D9%86%D8%B4%D8%B1.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="205" data-cat="وكالة سفر" data-city="دبي" data-phone="+97145890001">
+  <div class="top">
+    <span class="num">50</span>
+    <div class="info">
+      <div class="name">Holidayys</div>
+      <div class="tags"><span class="tag cat">وكالة سفر</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m205">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديوهات برومو بالـAI لوكالات السفر — العروض والتأشيرات والباقات في فيديو واحد جاهز للنشر.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+تحب تشوف نماذج؟</div><button class="more" type="button" data-target="m205">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/97145890001?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%88%D9%83%D8%A7%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%81%D8%B1%20%E2%80%94%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D9%88%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A8%D8%A7%D9%82%D8%A7%D8%AA%20%D9%81%D9%8A%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D9%88%D8%A7%D8%AD%D8%AF%20%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D9%86%D8%B4%D8%B1.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%AA%D8%AD%D8%A8%20%D8%AA%D8%B4%D9%88%D9%81%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="206" data-cat="شركة سياحة وسفر" data-city="دبي" data-phone="+97142202133">
+  <div class="top">
+    <span class="num">51</span>
+    <div class="info">
+      <div class="name">White Sky Travel</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m206">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI لعروض السفر — إحساس سينمائي بدون تصوير أو سفر، وجاهز للنشر في يوم.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك عينة؟</div><button class="more" type="button" data-target="m206">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/97142202133?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D8%B3%D9%81%D8%B1%20%E2%80%94%20%D8%A5%D8%AD%D8%B3%D8%A7%D8%B3%20%D8%B3%D9%8A%D9%86%D9%85%D8%A7%D8%A6%D9%8A%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%AA%D8%B5%D9%88%D9%8A%D8%B1%20%D8%A3%D9%88%20%D8%B3%D9%81%D8%B1%D8%8C%20%D9%88%D8%AC%D8%A7%D9%87%D8%B2%20%D9%84%D9%84%D9%86%D8%B4%D8%B1%20%D9%81%D9%8A%20%D9%8A%D9%88%D9%85.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D8%B9%D9%8A%D9%86%D8%A9%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="207" data-cat="شركة سياحة وسفر" data-city="دبي" data-phone="+971562246223">
+  <div class="top">
+    <span class="num">52</span>
+    <div class="info">
+      <div class="name">الجزيرة للسفريات</div>
+      <div class="tags"><span class="tag cat">شركة سياحة وسفر</span><span class="tag area">دبي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m207">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديوهات قصيرة بالـAI لرحلات المجموعات — الوجهة والبرنامج والسعر في 30 ثانية.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+تحب أبعتهولك؟</div><button class="more" type="button" data-target="m207">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/971562246223?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A7%D8%AA%20%E2%80%94%20%D8%A7%D9%84%D9%88%D8%AC%D9%87%D8%A9%20%D9%88%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D9%81%D9%8A%2030%20%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%AA%D8%AD%D8%A8%20%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F">إبعت على واتساب</a>
+</article>
+<article class="card" data-i="208" data-cat="منتجع وشاليهات" data-city="الرياض" data-phone="+966550919004">
+  <div class="top">
+    <span class="num">53</span>
+    <div class="info">
+      <div class="name">ذا لاند ريزورت</div>
+      <div class="tags"><span class="tag cat">منتجع وشاليهات</span><span class="tag area">الرياض</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل"><span>تم</span> ✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m208">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+بعمل فيديو برومو بالـAI للمنتجعات — الفلل والمسبح والأجواء في دقيقة، جاهزة للريلز وتجيب حجوزات.
+عرض أول 5 عملاء: 30 دولار للفيديو البرومو، 3 فيديوهات 75 دولار، مونتاج شورت 10 دولار، 8 شورتس 55 دولار، وموقع صفحة واحدة 60 دولار. بعد أول 5 عملاء السعر بيرجع أعلى، وأنا أقولك الرقم قبل ما نبدأ.
+أبعتهولك نمونة؟</div><button class="more" type="button" data-target="m208">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/966550919004?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D9%86%D8%A7%20%D8%A3%D8%AD%D9%85%D8%AF%20%D9%85%D9%86%20VIZORA%20Creative%20Media.%0A%D8%A8%D8%B9%D9%85%D9%84%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A8%D8%B1%D9%88%D9%85%D9%88%20%D8%A8%D8%A7%D9%84%D9%80AI%20%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%B9%D8%A7%D8%AA%20%E2%80%94%20%D8%A7%D9%84%D9%81%D9%84%D9%84%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A8%D8%AD%20%D9%88%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%A7%D8%A1%20%D9%81%D9%8A%20%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C%20%D8%AC%D8%A7%D9%87%D8%B2%D8%A9%20%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2%20%D9%88%D8%AA%D8%AC%D9%8A%D8%A8%20%D8%AD%D8%AC%D9%88%D8%B2%D8%A7%D8%AA.%0A%D8%B9%D8%B1%D8%B6%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%3A%2030%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%20%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%20%D8%A7%D9%84%D8%A8%D8%B1%D9%88%D9%85%D9%88%D8%8C%203%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%2075%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC%20%D8%B4%D9%88%D8%B1%D8%AA%2010%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%208%20%D8%B4%D9%88%D8%B1%D8%AA%D8%B3%2055%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1%D8%8C%20%D9%88%D9%85%D9%88%D9%82%D8%B9%20%D8%B5%D9%81%D8%AD%D8%A9%20%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%2060%20%D8%AF%D9%88%D9%84%D8%A7%D8%B1.%20%D8%A8%D8%B9%D8%AF%20%D8%A3%D9%88%D9%84%205%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%20%D8%A8%D9%8A%D8%B1%D8%AC%D8%B9%20%D8%A3%D8%B9%D9%84%D9%89%D8%8C%20%D9%88%D8%A3%D9%86%D8%A7%20%D8%A3%D9%82%D9%88%D9%84%D9%83%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%20%D9%82%D8%A8%D9%84%20%D9%85%D8%A7%20%D9%86%D8%A8%D8%AF%D8%A3.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%20%D9%86%D9%85%D9%88%D9%86%D8%A9%D8%9F">إبعت على واتساب</a>
+</article>
+</main>
+<div class="empty hide" id="empty">مفيش حد في الفلتر ده.</div>
+<footer>VIZORA Creative Media — كفر الزيات<br>قايمة الخليج — السعودية والإمارات والكويت وقطر. للاستخدام الشخصي ومش مفهرسة في جوجل.</footer>
+<script>
+var TOTAL=14;
+var KEY='vizora_outreach_gulf_sent_v1';
+var sent={};
+try{sent=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sent={};}
+var state={cat:'all',city:'allarea',hide:false};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sent));}catch(e){}}
+function render(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var shown=0,sentCount=0;
+  cards.forEach(function(c){
+    var i=c.getAttribute('data-i');
+    var isSent=!!sent[i];
+    c.classList.toggle('sent',isSent);
+    var t=c.querySelector('.tick'); t.setAttribute('aria-pressed',isSent?'true':'false');
+    if(isSent) sentCount++;
+    var okCat=(state.cat==='all'||c.getAttribute('data-cat')===state.cat);
+    var okCity=(state.city==='allarea'||c.getAttribute('data-city')===state.city);
+    var okHide=!(state.hide&&isSent);
+    var vis=okCat&&okCity&&okHide;
+    c.classList.toggle('hide',!vis);
+    if(vis) shown++;
+  });
+  document.getElementById('left').textContent=String(TOTAL-sentCount);
+  document.getElementById('total').textContent=String(TOTAL);
+  document.getElementById('sentnote').textContent=sentCount?('اتبعت '+sentCount):'';
+  document.getElementById('prog').style.width=(TOTAL?Math.round(sentCount/TOTAL*100):0)+'%';
+  document.getElementById('empty').classList.toggle('hide',shown>0);
+}
+document.querySelectorAll('.tick').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.closest('.card'), i=c.getAttribute('data-i');
+    if(sent[i]) delete sent[i]; else sent[i]=1;
+    save(); render();
+  });
+});
+document.querySelectorAll('.more').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-target'));
+    var open=el.classList.toggle('open');
+    b.textContent=open?'اقفل الرسالة':'اقرأ الرسالة كاملة';
+  });
+});
+document.getElementById('cats').addEventListener('click',function(ev){
+  var b=ev.target.closest('.chip'); if(!b) return;
+  state.cat=b.getAttribute('data-v')||'all';
+  document.querySelectorAll('#cats .chip').forEach(function(x){x.classList.toggle('on',x===b);});
+  render();
+});
+document.getElementById('cities').addEventListener('click',function(ev){
+  var b=ev.target.closest('.chip'); if(!b) return;
+  var f=b.getAttribute('data-f');
+  if(f==='hide'){ state.hide=!state.hide; b.classList.toggle('on',state.hide); render(); return; }
+  state.city=b.getAttribute('data-v')||'allarea';
+  document.querySelectorAll('#cities .chip[data-f="city"],#cities .chip[data-f="allarea"]').forEach(function(x){x.classList.toggle('on',x===b);});
+  render();
+});
+var hd=document.querySelector('header');
+window.addEventListener('scroll',function(){hd.classList.toggle('compact',window.scrollY>140);},{passive:true});
+render();
+</script>
+</body>
+    </html>
