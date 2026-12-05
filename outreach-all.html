@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="googlebot" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>قايمة عملاء واتساب — VIZORA</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;background:#0f1720;color:#e8eef5;font-family:"Segoe UI",Tahoma,Arial,sans-serif;padding:0 12px 40px;font-size:15px;line-height:1.6}
+header{position:sticky;top:0;z-index:9;background:#0f1720;padding:12px 0 10px;border-bottom:1px solid #23323f;margin:0 -12px;padding-right:12px;padding-left:12px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:#8ea3b8;font-size:12.5px;margin-bottom:10px}
+.count{display:flex;align-items:center;gap:8px;font-size:13px;color:#c9d6e2;margin-bottom:8px;flex-wrap:wrap}
+.count b{color:#25d366;font-size:16px}
+.bar{height:6px;background:#1b2836;border-radius:99px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;width:0;background:#25d366;transition:width .25s}
+.filters{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#17222e;border:1px solid #23323f;color:#c9d6e2;border-radius:99px;padding:7px 13px;font-size:13px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:#25d366;border-color:#25d366;color:#08130c;font-weight:700}
+.row2{display:flex;gap:6px;overflow-x:auto;padding:6px 0 0;scrollbar-width:none}
+.row2::-webkit-scrollbar{display:none}
+.hide{display:none!important}
+.card{background:#17222e;border:1px solid #23323f;border-radius:14px;padding:12px;margin-top:10px}
+.card .top{display:flex;align-items:flex-start;gap:10px}
+.num{width:26px;height:26px;flex:0 0 26px;border-radius:50%;background:#1f6feb;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.info{flex:1 1 auto;min-width:0}
+.name{font-size:15.5px;font-weight:600;word-break:break-word}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:99px;background:#1d2b39;color:#9fb4c7;border:1px solid #26374a}
+.tag.cat{color:#8fd7ff;border-color:#264a63}
+.tick{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:#1d2b39;border:1px solid #2c3f52;color:#5f7a91;font-size:17px;line-height:1;cursor:pointer}
+.tick[aria-pressed="true"]{background:#25d366;border-color:#25d366;color:#08130c;font-weight:700}
+.msgbox{margin:10px 0 10px}
+.msgtext{font-size:13px;color:#b9c9d8;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;background:#121d28;border:1px solid #1e2c3a;border-radius:10px;padding:9px 11px}
+.msgtext.open{display:block;-webkit-line-clamp:unset;overflow:visible}
+.more{background:none;border:0;color:#7fb2d6;font-size:12.5px;padding:6px 0 0;font-family:inherit;cursor:pointer}
+.btn{display:block;text-align:center;background:#25d366;color:#08130c;text-decoration:none;font-weight:700;font-size:16px;padding:14px;border-radius:12px;min-height:50px;line-height:22px}
+.btn:active{transform:scale(.99)}
+.card.sent{opacity:.55;border-color:#25d366}
+.card.sent .btn{background:#2b3a4a;color:#8ea3b8}
+.empty{text-align:center;color:#8ea3b8;font-size:14px;padding:40px 10px}
+footer{color:#6f8497;font-size:11.5px;text-align:center;margin-top:22px;line-height:1.8}
+</style>
+</head>
+<body>
+<header>
+  <h1>قايمة عملاء واتساب</h1>
+  <div class="sub">دوس الزر الأخضر ← واتساب يفتح والرسالة مكتوبة ← دوس إرسال وارجع. علّم ✓ على اللي بعتّه.</div>
+  <div class="count"><span>فاضل <b id="left">34</b> من <span id="total">34</span></span><span id="sentnote" class="muted"></span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="filters" id="cats">
+    <button class="chip on" data-f="all" type="button">الكل</button>
+    <button class="chip" data-f="cat" data-v="مطاعم" type="button">مطاعم</button><button class="chip" data-f="cat" data-v="كافيهات وحلويات" type="button">كافيهات وحلويات</button><button class="chip" data-f="cat" data-v="جيم" type="button">جيم</button><button class="chip" data-f="cat" data-v="عيادات" type="button">عيادات</button><button class="chip" data-f="cat" data-v="صيدلية" type="button">صيدلية</button><button class="chip" data-f="cat" data-v="تجميل وكوافير" type="button">تجميل وكوافير</button><button class="chip" data-f="cat" data-v="ملابس" type="button">ملابس</button><button class="chip" data-f="cat" data-v="سيارات" type="button">سيارات</button><button class="chip" data-f="cat" data-v="أثاث" type="button">أثاث</button><button class="chip" data-f="cat" data-v="عقارات" type="button">عقارات</button><button class="chip" data-f="cat" data-v="قاعات ومناسبات" type="button">قاعات ومناسبات</button><button class="chip" data-f="cat" data-v="حضانات" type="button">حضانات</button><button class="chip" data-f="cat" data-v="سياحة وسفر" type="button">سياحة وسفر</button>
+  </div>
+  <div class="row2" id="cities">
+    <button class="chip on" data-f="allarea" type="button">كل المناطق</button>
+    <button class="chip" data-f="city" data-v="كفر الزيات" type="button">كفر الزيات</button><button class="chip" data-f="city" data-v="المحلة الكبرى" type="button">المحلة الكبرى</button>
+    <button class="chip" id="hidesent" data-f="hide" type="button">اخفي اللي اتبعت</button>
+  </div>
+</header>
+<main id="list">
+<article class="card" data-i="16" data-cat="مطاعم" data-city="كفر الزيات" data-phone="+201016724089">
+  <div class="top">
+    <span class="num">1</span>
+    <div class="info">
+      <div class="name">مطعم مشاوى</div>
+      <div class="tags"><span class="tag cat">مطعم مشويات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m16">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+المشاوي أصعب حاجة تتشترى من غير ما حد يشمها، فالفيديو هو اللي بيعمل الشغل ده. بعمل فيديو ٢٠ ثانية للطبق وهو بيتقطع على الجريل، جاهز للريلز.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة، الدفع فودافون كاش. أبعتهولك هنا؟</div><button class="more" type="button" data-target="m16">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201016724089?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D9%88%D9%8A+%D8%A3%D8%B5%D8%B9%D8%A8+%D8%AD%D8%A7%D8%AC%D8%A9+%D8%AA%D8%AA%D8%B4%D8%AA%D8%B1%D9%89+%D9%85%D9%86+%D8%BA%D9%8A%D8%B1+%D9%85%D8%A7+%D8%AD%D8%AF+%D9%8A%D8%B4%D9%85%D9%87%D8%A7%D8%8C+%D9%81%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B9%D9%85%D9%84+%D8%A7%D9%84%D8%B4%D8%BA%D9%84+%D8%AF%D9%87.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D9%84%D8%B7%D8%A8%D9%82+%D9%88%D9%87%D9%88+%D8%A8%D9%8A%D8%AA%D9%82%D8%B7%D8%B9+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%AC%D8%B1%D9%8A%D9%84%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9%D8%8C+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83+%D9%87%D9%86%D8%A7%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="17" data-cat="مطاعم" data-city="كفر الزيات" data-phone="+201095192229">
+  <div class="top">
+    <span class="num">2</span>
+    <div class="info">
+      <div class="name">علاء الدين برجر وحلويات</div>
+      <div class="tags"><span class="tag cat">مطعم وحلويات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m17">أهلاً، أنا أحمد من VIZORA Creative Media.
+برجر وحلويات في نفس المكان = محتوى كتير يتعمل منه ريلز. أقدر أعملك ٨ ريلز في الشهر من فيديوهاتكم بـ٢٠٠٠ جنيه، أو ٣٠٠ للريل الواحد.
+فودافون كاش. تحب نبدأ بريل واحد على البرجر؟</div><button class="more" type="button" data-target="m17">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201095192229?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A8%D8%B1%D8%AC%D8%B1+%D9%88%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D9%81%D9%8A+%D9%86%D9%81%D8%B3+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86+%3D+%D9%85%D8%AD%D8%AA%D9%88%D9%89+%D9%83%D8%AA%D9%8A%D8%B1+%D9%8A%D8%AA%D8%B9%D9%85%D9%84+%D9%85%D9%86%D9%87+%D8%B1%D9%8A%D9%84%D8%B2.+%D8%A3%D9%82%D8%AF%D8%B1+%D8%A3%D8%B9%D9%85%D9%84%D9%83+%D9%A8+%D8%B1%D9%8A%D9%84%D8%B2+%D9%81%D9%8A+%D8%A7%D9%84%D8%B4%D9%87%D8%B1+%D9%85%D9%86+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%D9%83%D9%85+%D8%A8%D9%80%D9%A2%D9%A0%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D8%A3%D9%88+%D9%A3%D9%A0%D9%A0+%D9%84%D9%84%D8%B1%D9%8A%D9%84+%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF.%0A%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D9%86%D8%A8%D8%AF%D8%A3+%D8%A8%D8%B1%D9%8A%D9%84+%D9%88%D8%A7%D8%AD%D8%AF+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%A8%D8%B1%D8%AC%D8%B1%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="0" data-cat="كافيهات وحلويات" data-city="كفر الزيات" data-phone="+201099248786">
+  <div class="top">
+    <span class="num">3</span>
+    <div class="info">
+      <div class="name">آيس رول</div>
+      <div class="tags"><span class="tag cat">كافيه آيس كريم</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m0">مساء الخير، أنا أحمد من VIZORA Creative Media في كفر الزيات.
+آيس رول بيعتمد على شكل الطلب قبل الطعم، وده بالظبط اللي الفيديو بيعمله. بعمل فيديو إعلاني قصير بالـAI للكافيهات (٢٠-٣٠ ثانية) يوضح المنيو والطلبات، جاهز للريلز والستوري.
+١٥٠٠ جنيه للفيديو، ولو عايزين ٣ فيديوهات ٢٥٠٠. الدفع فودافون كاش.
+تحب أبعتلك عينة تشوف الأسلوب؟</div><button class="more" type="button" data-target="m0">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201099248786?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A2%D9%8A%D8%B3+%D8%B1%D9%88%D9%84+%D8%A8%D9%8A%D8%B9%D8%AA%D9%85%D8%AF+%D8%B9%D9%84%D9%89+%D8%B4%D9%83%D9%84+%D8%A7%D9%84%D8%B7%D9%84%D8%A8+%D9%82%D8%A8%D9%84+%D8%A7%D9%84%D8%B7%D8%B9%D9%85%D8%8C+%D9%88%D8%AF%D9%87+%D8%A8%D8%A7%D9%84%D8%B8%D8%A8%D8%B7+%D8%A7%D9%84%D9%84%D9%8A+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A8%D9%8A%D8%B9%D9%85%D9%84%D9%87.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87%D8%A7%D8%AA+%28%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%29+%D9%8A%D9%88%D8%B6%D8%AD+%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%88+%D9%88%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2+%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%88%D9%84%D9%88+%D8%B9%D8%A7%D9%8A%D8%B2%D9%8A%D9%86+%D9%A3+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D9%A2%D9%A5%D9%A0%D9%A0.+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%B9%D9%8A%D9%86%D8%A9+%D8%AA%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D8%A3%D8%B3%D9%84%D9%88%D8%A8%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="1" data-cat="جيم" data-city="كفر الزيات" data-phone="+201089646666">
+  <div class="top">
+    <span class="num">4</span>
+    <div class="info">
+      <div class="name">Gym Fitness (كابتن وسام)</div>
+      <div class="tags"><span class="tag cat">جيم</span><span class="tag area">كفر الزيات - الطالبية</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m1">السلام عليكم كابتن وسام، أنا أحمد من VIZORA Creative Media.
+الجيمات في كفر الزيات بتتنافس على نفس العميل، والفرق بيبان في الريلز. أقدر آخد الفيديوهات اللي بتتصور في الجيم وأطلعلك منها ٨ ريلز في الشهر (كوت وهوك وكابشن) بـ٢٠٠٠ جنيه، أو ٣٠٠ جنيه للريل الواحد.
+الدفع فودافون كاش. لو تحب أعملك ريل تجريبي من فيديو واحد عندك، ابعتهولي هنا.</div><button class="more" type="button" data-target="m1">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201089646666?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%83%D8%A7%D8%A8%D8%AA%D9%86+%D9%88%D8%B3%D8%A7%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D8%AC%D9%8A%D9%85%D8%A7%D8%AA+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA+%D8%A8%D8%AA%D8%AA%D9%86%D8%A7%D9%81%D8%B3+%D8%B9%D9%84%D9%89+%D9%86%D9%81%D8%B3+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D9%81%D8%B1%D9%82+%D8%A8%D9%8A%D8%A8%D8%A7%D9%86+%D9%81%D9%8A+%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2.+%D8%A3%D9%82%D8%AF%D8%B1+%D8%A2%D8%AE%D8%AF+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%AA%D8%AA%D8%B5%D9%88%D8%B1+%D9%81%D9%8A+%D8%A7%D9%84%D8%AC%D9%8A%D9%85+%D9%88%D8%A3%D8%B7%D9%84%D8%B9%D9%84%D9%83+%D9%85%D9%86%D9%87%D8%A7+%D9%A8+%D8%B1%D9%8A%D9%84%D8%B2+%D9%81%D9%8A+%D8%A7%D9%84%D8%B4%D9%87%D8%B1+%28%D9%83%D9%88%D8%AA+%D9%88%D9%87%D9%88%D9%83+%D9%88%D9%83%D8%A7%D8%A8%D8%B4%D9%86%29+%D8%A8%D9%80%D9%A2%D9%A0%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D8%A3%D9%88+%D9%A3%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D8%B1%D9%8A%D9%84+%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF.%0A%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D9%84%D9%88+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B9%D9%85%D9%84%D9%83+%D8%B1%D9%8A%D9%84+%D8%AA%D8%AC%D8%B1%D9%8A%D8%A8%D9%8A+%D9%85%D9%86+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%88%D8%A7%D8%AD%D8%AF+%D8%B9%D9%86%D8%AF%D9%83%D8%8C+%D8%A7%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%8A+%D9%87%D9%86%D8%A7." target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="2" data-cat="عيادات" data-city="كفر الزيات" data-phone="+201028272822">
+  <div class="top">
+    <span class="num">5</span>
+    <div class="info">
+      <div class="name">Whity Dental Clinic (د. آية خيري)</div>
+      <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m2">أهلاً دكتورة آية، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+مرضى الأسنان بيتأخروا عن الحجز لأنهم مش عارفين الخطوات. بعمل فيديو شرح قصير بالـAI (٢٠-٣٠ ثانية) عن الكشف والتنظيف والتقويم بشكل مطمن، يشتغل على صفحة العيادة والواتساب.
+١٥٠٠ جنيه للفيديو، الدفع فودافون كاش.
+أبعتلك عينة تشوفيها؟</div><button class="more" type="button" data-target="m2">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201028272822?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%A9+%D8%A2%D9%8A%D8%A9%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D9%85%D8%B1%D8%B6%D9%89+%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86+%D8%A8%D9%8A%D8%AA%D8%A3%D8%AE%D8%B1%D9%88%D8%A7+%D8%B9%D9%86+%D8%A7%D9%84%D8%AD%D8%AC%D8%B2+%D9%84%D8%A3%D9%86%D9%87%D9%85+%D9%85%D8%B4+%D8%B9%D8%A7%D8%B1%D9%81%D9%8A%D9%86+%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%B4%D8%B1%D8%AD+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%28%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%29+%D8%B9%D9%86+%D8%A7%D9%84%D9%83%D8%B4%D9%81+%D9%88%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81+%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%88%D9%8A%D9%85+%D8%A8%D8%B4%D9%83%D9%84+%D9%85%D8%B7%D9%85%D9%86%D8%8C+%D9%8A%D8%B4%D8%AA%D8%BA%D9%84+%D8%B9%D9%84%D9%89+%D8%B5%D9%81%D8%AD%D8%A9+%D8%A7%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D9%88%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%B9%D9%8A%D9%86%D8%A9+%D8%AA%D8%B4%D9%88%D9%81%D9%8A%D9%87%D8%A7%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="3" data-cat="عيادات" data-city="كفر الزيات" data-phone="+201010310430">
+  <div class="top">
+    <span class="num">6</span>
+    <div class="info">
+      <div class="name">Zahran Dental Clinic</div>
+      <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m3">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+عيادة زهران معروفة في كفر الزيات، بس اللي بيوصل للمريض الجديد غالباً صورة أو فيديو. بعمل إعلان فيديو قصير بالـAI للعيادات، بيوضح الخدمة والمواعيد في نص دقيقة، وجاهز للستوري والريلز.
+١٥٠٠ جنيه، ولو حبيتوا ٣ فيديوهات (كشف، تقويم، زراعة) بـ٢٥٠٠. فودافون كاش.
+تحبوا أرسل عينة؟</div><button class="more" type="button" data-target="m3">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201010310430?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D8%B2%D9%87%D8%B1%D8%A7%D9%86+%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA%D8%8C+%D8%A8%D8%B3+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D9%88%D8%B5%D9%84+%D9%84%D9%84%D9%85%D8%B1%D9%8A%D8%B6+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF+%D8%BA%D8%A7%D9%84%D8%A8%D8%A7%D9%8B+%D8%B5%D9%88%D8%B1%D8%A9+%D8%A3%D9%88+%D9%81%D9%8A%D8%AF%D9%8A%D9%88.+%D8%A8%D8%B9%D9%85%D9%84+%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA%D8%8C+%D8%A8%D9%8A%D9%88%D8%B6%D8%AD+%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C+%D9%88%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%88%D9%84%D9%88+%D8%AD%D8%A8%D9%8A%D8%AA%D9%88%D8%A7+%D9%A3+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%28%D9%83%D8%B4%D9%81%D8%8C+%D8%AA%D9%82%D9%88%D9%8A%D9%85%D8%8C+%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%29+%D8%A8%D9%80%D9%A2%D9%A5%D9%A0%D9%A0.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="20" data-cat="صيدلية" data-city="كفر الزيات" data-phone="+201020302005">
+  <div class="top">
+    <span class="num">7</span>
+    <div class="info">
+      <div class="name">صيدلية كشك</div>
+      <div class="tags"><span class="tag cat">صيدلية</span><span class="tag area">كفر الزيات - شارع الجيش</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m20">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+صيدلية في شارع الجيش، والحركة هناك عالية. فيديو قصير بيوضح خدمة التوصيل والمواعيد وأرقام الطلب، بيوفر على الصيدلي نفس الأسئلة كل يوم.
+١٥٠٠ جنيه للفيديو، فودافون كاش. تحب أبعتهولك؟</div><button class="more" type="button" data-target="m20">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201020302005?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%B5%D9%8A%D8%AF%D9%84%D9%8A%D8%A9+%D9%81%D9%8A+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%AC%D9%8A%D8%B4%D8%8C+%D9%88%D8%A7%D9%84%D8%AD%D8%B1%D9%83%D8%A9+%D9%87%D9%86%D8%A7%D9%83+%D8%B9%D8%A7%D9%84%D9%8A%D8%A9.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D9%8A%D9%88%D8%B6%D8%AD+%D8%AE%D8%AF%D9%85%D8%A9+%D8%A7%D9%84%D8%AA%D9%88%D8%B5%D9%8A%D9%84+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D9%88%D8%A3%D8%B1%D9%82%D8%A7%D9%85+%D8%A7%D9%84%D8%B7%D9%84%D8%A8%D8%8C+%D8%A8%D9%8A%D9%88%D9%81%D8%B1+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B5%D9%8A%D8%AF%D9%84%D9%8A+%D9%86%D9%81%D8%B3+%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9+%D9%83%D9%84+%D9%8A%D9%88%D9%85.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="18" data-cat="تجميل وكوافير" data-city="كفر الزيات" data-phone="+201224433944">
+  <div class="top">
+    <span class="num">8</span>
+    <div class="info">
+      <div class="name">مركز تجميل سنيوريتا</div>
+      <div class="tags"><span class="tag cat">مركز تجميل</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m18">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+مراكز التجميل بتتباع بالنتيجة قبل السعر. بعمل فيديو قصير للخدمات والعروض، ٢٠-٣٠ ثانية، جاهز للستوري والريلز.
+١٥٠٠ جنيه، و٢٥٠٠ لثلاثة (خدمة، عرض، قبل وبعد بشكل محترم). فودافون كاش.
+تحبي أرسل عينة؟</div><button class="more" type="button" data-target="m18">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201224433944?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D9%85%D8%B1%D8%A7%D9%83%D8%B2+%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84+%D8%A8%D8%AA%D8%AA%D8%A8%D8%A7%D8%B9+%D8%A8%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9+%D9%82%D8%A8%D9%84+%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%D8%8C+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%88%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%28%D8%AE%D8%AF%D9%85%D8%A9%D8%8C+%D8%B9%D8%B1%D8%B6%D8%8C+%D9%82%D8%A8%D9%84+%D9%88%D8%A8%D8%B9%D8%AF+%D8%A8%D8%B4%D9%83%D9%84+%D9%85%D8%AD%D8%AA%D8%B1%D9%85%29.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8%D9%8A+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="19" data-cat="تجميل وكوافير" data-city="كفر الزيات" data-phone="+201063692058">
+  <div class="top">
+    <span class="num">9</span>
+    <div class="info">
+      <div class="name">مركز مفهوم جديد للتجميل والتخسيس</div>
+      <div class="tags"><span class="tag cat">مركز تجميل وتخسيس</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m19">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+التخسيس والتجميل سوقه في كفر الزيات كبير، واللي بيشرح البرنامج ببساطة هو اللي بياخد العميل. بعمل فيديو قصير يشرح البرنامج والمواعيد في نص دقيقة.
+١٥٠٠ جنيه، فودافون كاش. أبعتهولكم تشوفوه؟</div><button class="more" type="button" data-target="m19">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201063692058?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D8%AA%D8%AE%D8%B3%D9%8A%D8%B3+%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84+%D8%B3%D9%88%D9%82%D9%87+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA+%D9%83%D8%A8%D9%8A%D8%B1%D8%8C+%D9%88%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D8%A8%D8%A8%D8%B3%D8%A7%D8%B7%D8%A9+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%A7%D8%AE%D8%AF+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%8A%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D9%85+%D8%AA%D8%B4%D9%88%D9%81%D9%88%D9%87%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="32" data-cat="تجميل وكوافير" data-city="كفر الزيات" data-phone="+201066732086">
+  <div class="top">
+    <span class="num">10</span>
+    <div class="info">
+      <div class="name">كوافير موناليزا</div>
+      <div class="tags"><span class="tag cat">كوافير</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m32">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+الكوافير بيتباع بالشكل، والشكل بيتصوّر. بعمل فيديو قصير للخدمات والعروض (عرايس، صبغات، تسريحات) ٢٠-٣٠ ثانية، جاهز للستوري.
+١٥٠٠ جنيه، و٢٥٠٠ لثلاثة. فودافون كاش. تحبي أرسل عينة؟</div><button class="more" type="button" data-target="m32">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201066732086?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%81%D9%8A%D8%B1+%D8%A8%D9%8A%D8%AA%D8%A8%D8%A7%D8%B9+%D8%A8%D8%A7%D9%84%D8%B4%D9%83%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B4%D9%83%D9%84+%D8%A8%D9%8A%D8%AA%D8%B5%D9%88%D9%91%D8%B1.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6+%28%D8%B9%D8%B1%D8%A7%D9%8A%D8%B3%D8%8C+%D8%B5%D8%A8%D8%BA%D8%A7%D8%AA%D8%8C+%D8%AA%D8%B3%D8%B1%D9%8A%D8%AD%D8%A7%D8%AA%29+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%88%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%8A+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="33" data-cat="تجميل وكوافير" data-city="كفر الزيات" data-phone="+201098974914">
+  <div class="top">
+    <span class="num">11</span>
+    <div class="info">
+      <div class="name">كوافير الجميلات</div>
+      <div class="tags"><span class="tag cat">كوافير</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m33">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+عرايس الصيف بيحجزوا بدري، واللي بيشوف الشغل الأول هو اللي بيحجز. فيديو قصير لشغل الكوافير في نص دقيقة، جاهز للفيسبوك والستوري.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش. تحبوا أبعتهولكم؟</div><button class="more" type="button" data-target="m33">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201098974914?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%B9%D8%B1%D8%A7%D9%8A%D8%B3+%D8%A7%D9%84%D8%B5%D9%8A%D9%81+%D8%A8%D9%8A%D8%AD%D8%AC%D8%B2%D9%88%D8%A7+%D8%A8%D8%AF%D8%B1%D9%8A%D8%8C+%D9%88%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D8%B4%D8%BA%D9%84+%D8%A7%D9%84%D8%A3%D9%88%D9%84+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%AD%D8%AC%D8%B2.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D8%B4%D8%BA%D9%84+%D8%A7%D9%84%D9%83%D9%88%D8%A7%D9%81%D9%8A%D8%B1+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83+%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D9%85%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="23" data-cat="ملابس" data-city="كفر الزيات" data-phone="+201222361459">
+  <div class="top">
+    <span class="num">12</span>
+    <div class="info">
+      <div class="name">لافلى</div>
+      <div class="tags"><span class="tag cat">ملابس</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m23">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+محلات الملابس بتعتمد على الريلز والستوري أكتر من أي إعلان مدفوع. بعمل فيديو قصير للمجموعة الجديدة أو العرض، ٢٠-٣٠ ثانية.
+١٥٠٠ جنيه، و٢٥٠٠ لو عايزين ٣ (مجموعة صيف، عرض، عيد). فودافون كاش. تحب أرسل عينة؟</div><button class="more" type="button" data-target="m23">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201222361459?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D9%85%D8%AD%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D9%85%D9%84%D8%A7%D8%A8%D8%B3+%D8%A8%D8%AA%D8%B9%D8%AA%D9%85%D8%AF+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2+%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A+%D8%A3%D9%83%D8%AA%D8%B1+%D9%85%D9%86+%D8%A3%D9%8A+%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%85%D8%AF%D9%81%D9%88%D8%B9.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D9%84%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9+%D8%A3%D9%88+%D8%A7%D9%84%D8%B9%D8%B1%D8%B6%D8%8C+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%88%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D9%88+%D8%B9%D8%A7%D9%8A%D8%B2%D9%8A%D9%86+%D9%A3+%28%D9%85%D8%AC%D9%85%D9%88%D8%B9%D8%A9+%D8%B5%D9%8A%D9%81%D8%8C+%D8%B9%D8%B1%D8%B6%D8%8C+%D8%B9%D9%8A%D8%AF%29.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="24" data-cat="ملابس" data-city="كفر الزيات" data-phone="+201008413949">
+  <div class="top">
+    <span class="num">13</span>
+    <div class="info">
+      <div class="name">الجميعى</div>
+      <div class="tags"><span class="tag cat">ملابس</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m24">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+المحل اللي بيبيع في كفر الزيات محتاج يوصل للناس اللي برة الشارع. فيديو قصير للموديلات الجديدة، جاهز للفيسبوك والستوري، ٢٠-٣٠ ثانية.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش. تحبوا أبعتهولكم؟</div><button class="more" type="button" data-target="m24">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201008413949?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D9%85%D8%AD%D9%84+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%A8%D9%8A%D8%B9+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA+%D9%85%D8%AD%D8%AA%D8%A7%D8%AC+%D9%8A%D9%88%D8%B5%D9%84+%D9%84%D9%84%D9%86%D8%A7%D8%B3+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%B1%D8%A9+%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D8%B9.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83+%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A%D8%8C+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D9%85%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="25" data-cat="سيارات" data-city="كفر الزيات" data-phone="+201223336107">
+  <div class="top">
+    <span class="num">14</span>
+    <div class="info">
+      <div class="name">الامل للسيارات</div>
+      <div class="tags"><span class="tag cat">معرض سيارات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m25">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+العربية بتتباع أسرع لما يبقى ليها فيديو قصير يوضح الموديل والكيلومترات والسعر. بعمل فيديو ٢٠-٣٠ ثانية لكل عربية، جاهز للواتساب وفيسبوك.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاث عربيات. فودافون كاش. تحب أبدأ بعربية من اللي عندك؟</div><button class="more" type="button" data-target="m25">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201223336107?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A8%D8%AA%D8%AA%D8%A8%D8%A7%D8%B9+%D8%A3%D8%B3%D8%B1%D8%B9+%D9%84%D9%85%D8%A7+%D9%8A%D8%A8%D9%82%D9%89+%D9%84%D9%8A%D9%87%D8%A7+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%8A%D9%88%D8%B6%D8%AD+%D8%A7%D9%84%D9%85%D9%88%D8%AF%D9%8A%D9%84+%D9%88%D8%A7%D9%84%D9%83%D9%8A%D9%84%D9%88%D9%85%D8%AA%D8%B1%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D8%B3%D8%B9%D8%B1.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D9%83%D9%84+%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8+%D9%88%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB+%D8%B9%D8%B1%D8%A8%D9%8A%D8%A7%D8%AA.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%AF%D8%A3+%D8%A8%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%84%D9%8A+%D8%B9%D9%86%D8%AF%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="26" data-cat="سيارات" data-city="كفر الزيات" data-phone="+201111140220">
+  <div class="top">
+    <span class="num">15</span>
+    <div class="info">
+      <div class="name">Top Car</div>
+      <div class="tags"><span class="tag cat">معرض سيارات</span><span class="tag area">كفر الزيات - طريق مصر إسكندرية الزراعي</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m26">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+Top Car على الزراعي بجوار كافيتريا سحر، والمكان بيجيب ماشي كتير، بس الفيديو بيجيب اللي بيدور. فيديو قصير للعربية اللي عايز تبيعها أسرع.
+١٥٠٠ جنيه، ٢٥٠٠ لثلاث عربيات. فودافون كاش. أبعتهولك؟</div><button class="more" type="button" data-target="m26">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201111140220?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0ATop+Car+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B2%D8%B1%D8%A7%D8%B9%D9%8A+%D8%A8%D8%AC%D9%88%D8%A7%D8%B1+%D9%83%D8%A7%D9%81%D9%8A%D8%AA%D8%B1%D9%8A%D8%A7+%D8%B3%D8%AD%D8%B1%D8%8C+%D9%88%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86+%D8%A8%D9%8A%D8%AC%D9%8A%D8%A8+%D9%85%D8%A7%D8%B4%D9%8A+%D9%83%D8%AA%D9%8A%D8%B1%D8%8C+%D8%A8%D8%B3+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A8%D9%8A%D8%AC%D9%8A%D8%A8+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%AF%D9%88%D8%B1.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9+%D8%A7%D9%84%D9%84%D9%8A+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%AA%D8%A8%D9%8A%D8%B9%D9%87%D8%A7+%D8%A3%D8%B3%D8%B1%D8%B9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB+%D8%B9%D8%B1%D8%A8%D9%8A%D8%A7%D8%AA.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="27" data-cat="سيارات" data-city="كفر الزيات" data-phone="+201008828886">
+  <div class="top">
+    <span class="num">16</span>
+    <div class="info">
+      <div class="name">الميكانيكى لخدمات السيارات</div>
+      <div class="tags"><span class="tag cat">ورشة سيارات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m27">أهلاً، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+الورشة اللي ليها فيديو بتوضح شغلها بتاخد ثقة أسرع من غيرها. بعمل فيديو قصير عن الخدمات (صيانة، كهرباء، تكييف) في نص دقيقة.
+١٥٠٠ جنيه، فودافون كاش. تحب أعملك واحد على خدمة بتشتغل فيها كتير؟</div><button class="more" type="button" data-target="m27">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201008828886?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D9%88%D8%B1%D8%B4%D8%A9+%D8%A7%D9%84%D9%84%D9%8A+%D9%84%D9%8A%D9%87%D8%A7+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A8%D8%AA%D9%88%D8%B6%D8%AD+%D8%B4%D8%BA%D9%84%D9%87%D8%A7+%D8%A8%D8%AA%D8%A7%D8%AE%D8%AF+%D8%AB%D9%82%D8%A9+%D8%A3%D8%B3%D8%B1%D8%B9+%D9%85%D9%86+%D8%BA%D9%8A%D8%B1%D9%87%D8%A7.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%B9%D9%86+%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA+%28%D8%B5%D9%8A%D8%A7%D9%86%D8%A9%D8%8C+%D9%83%D9%87%D8%B1%D8%A8%D8%A7%D8%A1%D8%8C+%D8%AA%D9%83%D9%8A%D9%8A%D9%81%29+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B9%D9%85%D9%84%D9%83+%D9%88%D8%A7%D8%AD%D8%AF+%D8%B9%D9%84%D9%89+%D8%AE%D8%AF%D9%85%D8%A9+%D8%A8%D8%AA%D8%B4%D8%AA%D8%BA%D9%84+%D9%81%D9%8A%D9%87%D8%A7+%D9%83%D8%AA%D9%8A%D8%B1%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="28" data-cat="سيارات" data-city="كفر الزيات" data-phone="+201274615768">
+  <div class="top">
+    <span class="num">17</span>
+    <div class="info">
+      <div class="name">تك تكا</div>
+      <div class="tags"><span class="tag cat">ورشة وخدمات سيارات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m28">مساء الخير، أنا أحمد من VIZORA Creative Media.
+خدمة السيارات في كفر الزيات بتيجي بالكلام الحلو والفيديو. فيديو ٢٠-٣٠ ثانية يوضح الخدمة والأسعار والمواعيد، جاهز للفيسبوك والواتساب.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش. تحبوا أرسل عينة؟</div><button class="more" type="button" data-target="m28">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201274615768?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%AE%D8%AF%D9%85%D8%A9+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A7%D8%AA+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA+%D8%A8%D8%AA%D9%8A%D8%AC%D9%8A+%D8%A8%D8%A7%D9%84%D9%83%D9%84%D8%A7%D9%85+%D8%A7%D9%84%D8%AD%D9%84%D9%88+%D9%88%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%8A%D9%88%D8%B6%D8%AD+%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A9+%D9%88%D8%A7%D9%84%D8%A3%D8%B3%D8%B9%D8%A7%D8%B1+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83+%D9%88%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="22" data-cat="أثاث" data-city="كفر الزيات" data-phone="+201225466778">
+  <div class="top">
+    <span class="num">18</span>
+    <div class="info">
+      <div class="name">Casa Mobilia / بيت الأثاث</div>
+      <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">كفر الزيات - الدلجمون</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m22">مساء الخير، أنا أحمد من VIZORA Creative Media.
+بيت الأثاث في الدلجمون، وعميل الدلجمون والزيات مش بيشوف المعرض غير لما يعدي. فيديو قصير لغرفة كاملة أو موديل جديد بيوصل للعميل قبل ما يتحرك من بيته.
+١٥٠٠ جنيه، ٢٥٠٠ لثلاثة موديلات. فودافون كاش. أبعتهولك؟</div><button class="more" type="button" data-target="m22">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201225466778?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A8%D9%8A%D8%AA+%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB+%D9%81%D9%8A+%D8%A7%D9%84%D8%AF%D9%84%D8%AC%D9%85%D9%88%D9%86%D8%8C+%D9%88%D8%B9%D9%85%D9%8A%D9%84+%D8%A7%D9%84%D8%AF%D9%84%D8%AC%D9%85%D9%88%D9%86+%D9%88%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA+%D9%85%D8%B4+%D8%A8%D9%8A%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D9%85%D8%B9%D8%B1%D8%B6+%D8%BA%D9%8A%D8%B1+%D9%84%D9%85%D8%A7+%D9%8A%D8%B9%D8%AF%D9%8A.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D8%BA%D8%B1%D9%81%D8%A9+%D9%83%D8%A7%D9%85%D9%84%D8%A9+%D8%A3%D9%88+%D9%85%D9%88%D8%AF%D9%8A%D9%84+%D8%AC%D8%AF%D9%8A%D8%AF+%D8%A8%D9%8A%D9%88%D8%B5%D9%84+%D9%84%D9%84%D8%B9%D9%85%D9%8A%D9%84+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D9%8A%D8%AA%D8%AD%D8%B1%D9%83+%D9%85%D9%86+%D8%A8%D9%8A%D8%AA%D9%87.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="31" data-cat="عقارات" data-city="كفر الزيات" data-phone="+201096607719">
+  <div class="top">
+    <span class="num">19</span>
+    <div class="info">
+      <div class="name">نور الرحمن للإستثمار العقاري</div>
+      <div class="tags"><span class="tag cat">عقارات</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m31">مساء الخير، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+الوحدة اللي ليها فيديو جولة بتتباع أسرع، لأن العميل بيشوف قبل ما يتعب. بعمل فيديو ٢٠-٣٠ ثانية للوحدة (المساحة، الغرف، السعر، الموقع).
+١٥٠٠ جنيه، ٢٥٠٠ لثلاث وحدات. فودافون كاش. تحب أبدأ بوحدة من اللي عندك؟</div><button class="more" type="button" data-target="m31">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201096607719?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D9%88%D8%AD%D8%AF%D8%A9+%D8%A7%D9%84%D9%84%D9%8A+%D9%84%D9%8A%D9%87%D8%A7+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%AC%D9%88%D9%84%D8%A9+%D8%A8%D8%AA%D8%AA%D8%A8%D8%A7%D8%B9+%D8%A3%D8%B3%D8%B1%D8%B9%D8%8C+%D9%84%D8%A3%D9%86+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84+%D8%A8%D9%8A%D8%B4%D9%88%D9%81+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D9%8A%D8%AA%D8%B9%D8%A8.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D9%84%D9%88%D8%AD%D8%AF%D8%A9+%28%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%D8%8C+%D8%A7%D9%84%D8%BA%D8%B1%D9%81%D8%8C+%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%8C+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%29.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB+%D9%88%D8%AD%D8%AF%D8%A7%D8%AA.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%AF%D8%A3+%D8%A8%D9%88%D8%AD%D8%AF%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%84%D9%8A+%D8%B9%D9%86%D8%AF%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="4" data-cat="قاعات ومناسبات" data-city="كفر الزيات" data-phone="+201013036167">
+  <div class="top">
+    <span class="num">20</span>
+    <div class="info">
+      <div class="name">El Khalifa Palace</div>
+      <div class="tags"><span class="tag cat">قاعة مناسبات / فندق</span><span class="tag area">كفر الزيات - قبل مدخل البلد</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m4">مساء الخير، أنا أحمد من VIZORA Creative Media في كفر الزيات.
+قاعات الأفراح بتتحجز بالسنة، واللي بيشوف الفيديو الأول هو اللي بيسأل. بعمل فيديو قصير بالـAI يعرض القاعة والتجهيزات بشكل جاهز للمناسبات، ٢٠-٣٠ ثانية.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة (قاعة، تجهيز عشاء، مناسبات). فودافون كاش.
+لو تحب أبعتهولك هنا تشوف الأسلوب، قولي.</div><button class="more" type="button" data-target="m4">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201013036167?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D9%81%D9%8A+%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D9%82%D8%A7%D8%B9%D8%A7%D8%AA+%D8%A7%D9%84%D8%A3%D9%81%D8%B1%D8%A7%D8%AD+%D8%A8%D8%AA%D8%AA%D8%AD%D8%AC%D8%B2+%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%D8%8C+%D9%88%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A7%D9%84%D8%A3%D9%88%D9%84+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B3%D8%A3%D9%84.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%8A%D8%B9%D8%B1%D8%B6+%D8%A7%D9%84%D9%82%D8%A7%D8%B9%D8%A9+%D9%88%D8%A7%D9%84%D8%AA%D8%AC%D9%87%D9%8A%D8%B2%D8%A7%D8%AA+%D8%A8%D8%B4%D9%83%D9%84+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%D8%8C+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%28%D9%82%D8%A7%D8%B9%D8%A9%D8%8C+%D8%AA%D8%AC%D9%87%D9%8A%D8%B2+%D8%B9%D8%B4%D8%A7%D8%A1%D8%8C+%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA%29.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D9%84%D9%88+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83+%D9%87%D9%86%D8%A7+%D8%AA%D8%B4%D9%88%D9%81+%D8%A7%D9%84%D8%A3%D8%B3%D9%84%D9%88%D8%A8%D8%8C+%D9%82%D9%88%D9%84%D9%8A." target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="21" data-cat="قاعات ومناسبات" data-city="كفر الزيات" data-phone="+201022929612">
+  <div class="top">
+    <span class="num">21</span>
+    <div class="info">
+      <div class="name">قاعات باريس</div>
+      <div class="tags"><span class="tag cat">قاعة أفراح</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m21">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+المعارض والفرح بيتحجزوا بالسنة، والفيلم القصير هو اللي بيفرّق. بعمل فيديو ٢٠-٣٠ ثانية للقاعة والمدخل والترابيزات بشكل يخلي الناس تسأل على المتاح.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش. تحبوا أرسل عينة؟</div><button class="more" type="button" data-target="m21">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201022929612?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6+%D9%88%D8%A7%D9%84%D9%81%D8%B1%D8%AD+%D8%A8%D9%8A%D8%AA%D8%AD%D8%AC%D8%B2%D9%88%D8%A7+%D8%A8%D8%A7%D9%84%D8%B3%D9%86%D8%A9%D8%8C+%D9%88%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D9%81%D8%B1%D9%91%D9%82.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D9%84%D9%82%D8%A7%D8%B9%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%AE%D9%84+%D9%88%D8%A7%D9%84%D8%AA%D8%B1%D8%A7%D8%A8%D9%8A%D8%B2%D8%A7%D8%AA+%D8%A8%D8%B4%D9%83%D9%84+%D9%8A%D8%AE%D9%84%D9%8A+%D8%A7%D9%84%D9%86%D8%A7%D8%B3+%D8%AA%D8%B3%D8%A3%D9%84+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="29" data-cat="حضانات" data-city="كفر الزيات" data-phone="+201027766273">
+  <div class="top">
+    <span class="num">22</span>
+    <div class="info">
+      <div class="name">Lovely Kids Academy</div>
+      <div class="tags"><span class="tag cat">حضانة وأكاديمية</span><span class="tag area">كفر الزيات - ولعة القديم</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m29">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+الأهالي بيدوروا على الحضانة قبل بداية العام، والفيلم القصير بيطمنهم أكتر من الصور. بعمل فيديو ٢٠-٣٠ ثانية عن المكان والأنشطة والمواعيد.
+١٥٠٠ جنيه، فودافون كاش. تحبوا أبعتهولكم؟</div><button class="more" type="button" data-target="m29">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201027766273?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%A7%D9%84%D8%A3%D9%87%D8%A7%D9%84%D9%8A+%D8%A8%D9%8A%D8%AF%D9%88%D8%B1%D9%88%D8%A7+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%AD%D8%B6%D8%A7%D9%86%D8%A9+%D9%82%D8%A8%D9%84+%D8%A8%D8%AF%D8%A7%D9%8A%D8%A9+%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%8C+%D9%88%D8%A7%D9%84%D9%81%D9%8A%D9%84%D9%85+%D8%A7%D9%84%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D9%8A%D8%B7%D9%85%D9%86%D9%87%D9%85+%D8%A3%D9%83%D8%AA%D8%B1+%D9%85%D9%86+%D8%A7%D9%84%D8%B5%D9%88%D8%B1.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D8%B9%D9%86+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86+%D9%88%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8%D9%88%D8%A7+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83%D9%85%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="30" data-cat="حضانات" data-city="كفر الزيات" data-phone="+201060033820">
+  <div class="top">
+    <span class="num">23</span>
+    <div class="info">
+      <div class="name">First step</div>
+      <div class="tags"><span class="tag cat">حضانة</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m30">أهلاً، أنا أحمد من VIZORA Creative Media.
+التسجيل في الحضانات بيتحسم باللي بيشوفه الأب قبل ما يزور. فيديو قصير بيوضح المكان والأنشطة والمدرسين، جاهز للستوري والواتساب.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش. تحب أرسل عينة؟</div><button class="more" type="button" data-target="m30">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201060033820?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84+%D9%81%D9%8A+%D8%A7%D9%84%D8%AD%D8%B6%D8%A7%D9%86%D8%A7%D8%AA+%D8%A8%D9%8A%D8%AA%D8%AD%D8%B3%D9%85+%D8%A8%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%B4%D9%88%D9%81%D9%87+%D8%A7%D9%84%D8%A3%D8%A8+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D9%8A%D8%B2%D9%88%D8%B1.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D9%8A%D9%88%D8%B6%D8%AD+%D8%A7%D9%84%D9%85%D9%83%D8%A7%D9%86+%D9%88%D8%A7%D9%84%D8%A3%D9%86%D8%B4%D8%B7%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%B3%D9%8A%D9%86%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="5" data-cat="سياحة وسفر" data-city="كفر الزيات" data-phone="+201002235858">
+  <div class="top">
+    <span class="num">24</span>
+    <div class="info">
+      <div class="name">شركة الشرف للسياحة</div>
+      <div class="tags"><span class="tag cat">سياحة وسفر</span><span class="tag area">كفر الزيات</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m5">السلام عليكم، أنا أحمد من VIZORA Creative Media بكفر الزيات.
+شغل مكاتب السياحة موسمي، والعرض لازم يظهر بسرعة قبل ما الحجز يقفل. بعمل فيديو إعلاني قصير بالـAI لأي عرض (عمرة، رحلة، تذاكر) في نص دقيقة، جاهز للواتساب وفيسبوك.
+١٥٠٠ جنيه للفيديو الواحد، ٢٥٠٠ لثلاثة عروض. الدفع فودافون كاش.
+تحب أعملك فيديو على عرض من عروضكم الحالية؟</div><button class="more" type="button" data-target="m5">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201002235858?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D9%83%D9%81%D8%B1+%D8%A7%D9%84%D8%B2%D9%8A%D8%A7%D8%AA.%0A%D8%B4%D8%BA%D9%84+%D9%85%D9%83%D8%A7%D8%AA%D8%A8+%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9+%D9%85%D9%88%D8%B3%D9%85%D9%8A%D8%8C+%D9%88%D8%A7%D9%84%D8%B9%D8%B1%D8%B6+%D9%84%D8%A7%D8%B2%D9%85+%D9%8A%D8%B8%D9%87%D8%B1+%D8%A8%D8%B3%D8%B1%D8%B9%D8%A9+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D8%A7%D9%84%D8%AD%D8%AC%D8%B2+%D9%8A%D9%82%D9%81%D9%84.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D9%8A+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D8%A3%D9%8A+%D8%B9%D8%B1%D8%B6+%28%D8%B9%D9%85%D8%B1%D8%A9%D8%8C+%D8%B1%D8%AD%D9%84%D8%A9%D8%8C+%D8%AA%D8%B0%D8%A7%D9%83%D8%B1%29+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8+%D9%88%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%D8%B9%D8%B1%D9%88%D8%B6.+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B9%D9%85%D9%84%D9%83+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%B9%D9%84%D9%89+%D8%B9%D8%B1%D8%B6+%D9%85%D9%86+%D8%B9%D8%B1%D9%88%D8%B6%D9%83%D9%85+%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D9%8A%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="6" data-cat="مطاعم" data-city="المحلة الكبرى" data-phone="+201101039080">
+  <div class="top">
+    <span class="num">25</span>
+    <div class="info">
+      <div class="name">فات بوي</div>
+      <div class="tags"><span class="tag cat">مطعم</span><span class="tag area">المحلة الكبرى - شارع المطاعم</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m6">أهلاً، أنا أحمد من VIZORA Creative Media.
+فات بوي في شارع المطاعم، والمنافسة هناك على الصورة. بعمل فيديو قصير بالـAI للبرجر والبيتزا يبان فيه الطلب شهي من أول ثانية، جاهز للريلز والستوري.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة (كومبو، عرض، منيو جديد). فودافون كاش.
+أبعتلك عينة على الواتساب؟</div><button class="more" type="button" data-target="m6">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201101039080?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D9%81%D8%A7%D8%AA+%D8%A8%D9%88%D9%8A+%D9%81%D9%8A+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B9%D9%85%D8%8C+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B3%D8%A9+%D9%87%D9%86%D8%A7%D9%83+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B5%D9%88%D8%B1%D8%A9.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D9%84%D8%A8%D8%B1%D8%AC%D8%B1+%D9%88%D8%A7%D9%84%D8%A8%D9%8A%D8%AA%D8%B2%D8%A7+%D9%8A%D8%A8%D8%A7%D9%86+%D9%81%D9%8A%D9%87+%D8%A7%D9%84%D8%B7%D9%84%D8%A8+%D8%B4%D9%87%D9%8A+%D9%85%D9%86+%D8%A3%D9%88%D9%84+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%B2+%D9%88%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%28%D9%83%D9%88%D9%85%D8%A8%D9%88%D8%8C+%D8%B9%D8%B1%D8%B6%D8%8C+%D9%85%D9%86%D9%8A%D9%88+%D8%AC%D8%AF%D9%8A%D8%AF%29.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%B9%D9%8A%D9%86%D8%A9+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="8" data-cat="مطاعم" data-city="المحلة الكبرى" data-phone="+201066434501">
+  <div class="top">
+    <span class="num">26</span>
+    <div class="info">
+      <div class="name">أكلة سمك</div>
+      <div class="tags"><span class="tag cat">مطعم أسماك</span><span class="tag area">المحلة الكبرى - مصطفى كامل</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m8">السلام عليكم، أنا أحمد من VIZORA Creative Media.
+أكلة سمك في مصطفى كامل، والسمك أصلاً بيتصوّر حلو. أقدر آخد فيديوهات قصيرة من عندكم وأطلعلك ريلز جاهزة (كوت، كابشن، صوت) بـ٣٠٠ جنيه للريل، أو ٨ ريلز في الشهر بـ٢٠٠٠.
+الدفع فودافون كاش. لو عايز نجرب ريل واحد الأول، ابعتهولي.</div><button class="more" type="button" data-target="m8">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201066434501?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A3%D9%83%D9%84%D8%A9+%D8%B3%D9%85%D9%83+%D9%81%D9%8A+%D9%85%D8%B5%D8%B7%D9%81%D9%89+%D9%83%D8%A7%D9%85%D9%84%D8%8C+%D9%88%D8%A7%D9%84%D8%B3%D9%85%D9%83+%D8%A3%D8%B5%D9%84%D8%A7%D9%8B+%D8%A8%D9%8A%D8%AA%D8%B5%D9%88%D9%91%D8%B1+%D8%AD%D9%84%D9%88.+%D8%A3%D9%82%D8%AF%D8%B1+%D8%A2%D8%AE%D8%AF+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9+%D9%85%D9%86+%D8%B9%D9%86%D8%AF%D9%83%D9%85+%D9%88%D8%A3%D8%B7%D9%84%D8%B9%D9%84%D9%83+%D8%B1%D9%8A%D9%84%D8%B2+%D8%AC%D8%A7%D9%87%D8%B2%D8%A9+%28%D9%83%D9%88%D8%AA%D8%8C+%D9%83%D8%A7%D8%A8%D8%B4%D9%86%D8%8C+%D8%B5%D9%88%D8%AA%29+%D8%A8%D9%80%D9%A3%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D8%B1%D9%8A%D9%84%D8%8C+%D8%A3%D9%88+%D9%A8+%D8%B1%D9%8A%D9%84%D8%B2+%D9%81%D9%8A+%D8%A7%D9%84%D8%B4%D9%87%D8%B1+%D8%A8%D9%80%D9%A2%D9%A0%D9%A0%D9%A0.%0A%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D9%84%D9%88+%D8%B9%D8%A7%D9%8A%D8%B2+%D9%86%D8%AC%D8%B1%D8%A8+%D8%B1%D9%8A%D9%84+%D9%88%D8%A7%D8%AD%D8%AF+%D8%A7%D9%84%D8%A3%D9%88%D9%84%D8%8C+%D8%A7%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%8A." target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="9" data-cat="مطاعم" data-city="المحلة الكبرى" data-phone="+201094052573">
+  <div class="top">
+    <span class="num">27</span>
+    <div class="info">
+      <div class="name">هان-إس ريستورانت آند كافيه</div>
+      <div class="tags"><span class="tag cat">مطعم وكافيه</span><span class="tag area">المحلة الكبرى</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m9">أهلاً، أنا أحمد من VIZORA Creative Media.
+الكافيهات في المحلة بتعتمد على الستوري والريلز أكتر من أي إعلان مدفوع. بعمل فيديو قصير بالـAI لطاولة الفطار أو المشروبات، ٢٠-٣٠ ثانية، جاهز للنشر.
+١٥٠٠ جنيه للفيديو، و٢٥٠٠ لو عايزين ٣ (فطار، مشروبات، سهرة). فودافون كاش.
+تحب أرسل عينة؟</div><button class="more" type="button" data-target="m9">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201094052573?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D9%83%D8%A7%D9%81%D9%8A%D9%87%D8%A7%D8%AA+%D9%81%D9%8A+%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9+%D8%A8%D8%AA%D8%B9%D8%AA%D9%85%D8%AF+%D8%B9%D9%84%D9%89+%D8%A7%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A+%D9%88%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2+%D8%A3%D9%83%D8%AA%D8%B1+%D9%85%D9%86+%D8%A3%D9%8A+%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%85%D8%AF%D9%81%D9%88%D8%B9.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D8%B7%D8%A7%D9%88%D9%84%D8%A9+%D8%A7%D9%84%D9%81%D8%B7%D8%A7%D8%B1+%D8%A3%D9%88+%D8%A7%D9%84%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%D8%8C+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%86%D8%B4%D8%B1.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%88%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D9%88+%D8%B9%D8%A7%D9%8A%D8%B2%D9%8A%D9%86+%D9%A3+%28%D9%81%D8%B7%D8%A7%D8%B1%D8%8C+%D9%85%D8%B4%D8%B1%D9%88%D8%A8%D8%A7%D8%AA%D8%8C+%D8%B3%D9%87%D8%B1%D8%A9%29.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="7" data-cat="كافيهات وحلويات" data-city="المحلة الكبرى" data-phone="+201111616600">
+  <div class="top">
+    <span class="num">28</span>
+    <div class="info">
+      <div class="name">حلواني أوبرا</div>
+      <div class="tags"><span class="tag cat">حلويات وكافيه</span><span class="tag area">المحلة الكبرى - البحر</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m7">مساء الخير، أنا أحمد من VIZORA Creative Media بالمحلة.
+أوبرا اسم قديم والناس بتعرفه، بس الجيل الجديد بيتحرك بالريلز. بعمل فيديوهات قصيرة للحلويات والمناسبات (٢٠-٣٠ ثانية) بشكل يفتح النفس.
+٣٠٠ جنيه للريل لو عندكم فيديو مصوّر أشتغل عليه، أو ١٥٠٠ لإعلان AI كامل. فودافون كاش.
+تحب نبدأ بإيه؟</div><button class="more" type="button" data-target="m7">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201111616600?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9.%0A%D8%A3%D9%88%D8%A8%D8%B1%D8%A7+%D8%A7%D8%B3%D9%85+%D9%82%D8%AF%D9%8A%D9%85+%D9%88%D8%A7%D9%84%D9%86%D8%A7%D8%B3+%D8%A8%D8%AA%D8%B9%D8%B1%D9%81%D9%87%D8%8C+%D8%A8%D8%B3+%D8%A7%D9%84%D8%AC%D9%8A%D9%84+%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF+%D8%A8%D9%8A%D8%AA%D8%AD%D8%B1%D9%83+%D8%A8%D8%A7%D9%84%D8%B1%D9%8A%D9%84%D8%B2.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D9%82%D8%B5%D9%8A%D8%B1%D8%A9+%D9%84%D9%84%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA+%28%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%29+%D8%A8%D8%B4%D9%83%D9%84+%D9%8A%D9%81%D8%AA%D8%AD+%D8%A7%D9%84%D9%86%D9%81%D8%B3.%0A%D9%A3%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D8%B1%D9%8A%D9%84+%D9%84%D9%88+%D8%B9%D9%86%D8%AF%D9%83%D9%85+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%85%D8%B5%D9%88%D9%91%D8%B1+%D8%A3%D8%B4%D8%AA%D8%BA%D9%84+%D8%B9%D9%84%D9%8A%D9%87%D8%8C+%D8%A3%D9%88+%D9%A1%D9%A5%D9%A0%D9%A0+%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86+AI+%D9%83%D8%A7%D9%85%D9%84.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D9%86%D8%A8%D8%AF%D8%A3+%D8%A8%D8%A5%D9%8A%D9%87%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="10" data-cat="جيم" data-city="المحلة الكبرى" data-phone="+201001632719">
+  <div class="top">
+    <span class="num">29</span>
+    <div class="info">
+      <div class="name">FORMA GYM &amp; SPA</div>
+      <div class="tags"><span class="tag cat">جيم وسبا</span><span class="tag area">المحلة الكبرى - ميدان الشون</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m10">السلام عليكم كابتن، أنا أحمد من VIZORA Creative Media.
+FORMA في ميدان الشون، والجيمات هناك كتير. الفرق اللي بيجيب عميل جديد هو فيديو واحد قوي. بعمل إعلان قصير بالـAI للجيم (٢٠-٣٠ ثانية) عن الاشتراك والمدربين والمواعيد.
+١٥٠٠ جنيه، أو ٢٥٠٠ لثلاثة فيديوهات على مدار الشهر. فودافون كاش.
+أبعتلك العينة هنا؟</div><button class="more" type="button" data-target="m10">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201001632719?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0AFORMA+%D9%81%D9%8A+%D9%85%D9%8A%D8%AF%D8%A7%D9%86+%D8%A7%D9%84%D8%B4%D9%88%D9%86%D8%8C+%D9%88%D8%A7%D9%84%D8%AC%D9%8A%D9%85%D8%A7%D8%AA+%D9%87%D9%86%D8%A7%D9%83+%D9%83%D8%AA%D9%8A%D8%B1.+%D8%A7%D9%84%D9%81%D8%B1%D9%82+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%AC%D9%8A%D8%A8+%D8%B9%D9%85%D9%8A%D9%84+%D8%AC%D8%AF%D9%8A%D8%AF+%D9%87%D9%88+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%88%D8%A7%D8%AD%D8%AF+%D9%82%D9%88%D9%8A.+%D8%A8%D8%B9%D9%85%D9%84+%D8%A5%D8%B9%D9%84%D8%A7%D9%86+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%84%D9%84%D8%AC%D9%8A%D9%85+%28%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%29+%D8%B9%D9%86+%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83+%D9%88%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%A8%D9%8A%D9%86+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D8%A3%D9%88+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D8%B9%D9%84%D9%89+%D9%85%D8%AF%D8%A7%D8%B1+%D8%A7%D9%84%D8%B4%D9%87%D8%B1.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D8%A9+%D9%87%D9%86%D8%A7%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="11" data-cat="عيادات" data-city="المحلة الكبرى" data-phone="+201069363951">
+  <div class="top">
+    <span class="num">30</span>
+    <div class="info">
+      <div class="name">مركز وايتي للأسنان (د. عبد الفتاح فتحي)</div>
+      <div class="tags"><span class="tag cat">عيادة أسنان</span><span class="tag area">المحلة الكبرى</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m11">مساء الخير دكتور، أنا أحمد من VIZORA Creative Media بالمحلة.
+مركز وايتي بيعمل تقويم وزراعة، والمريض قبل ما يحجز بيدور على شرح بسيط. بعمل فيديو قصير بالـAI يشرح الخطوات والمواعيد في نص دقيقة، جاهز للعيادة والواتساب.
+١٥٠٠ جنيه، الدفع فودافون كاش. تحب أبعتهولك تشوفه؟</div><button class="more" type="button" data-target="m11">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201069363951?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1+%D8%AF%D9%83%D8%AA%D9%88%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9.%0A%D9%85%D8%B1%D9%83%D8%B2+%D9%88%D8%A7%D9%8A%D8%AA%D9%8A+%D8%A8%D9%8A%D8%B9%D9%85%D9%84+%D8%AA%D9%82%D9%88%D9%8A%D9%85+%D9%88%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9%D8%8C+%D9%88%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D9%8A%D8%AD%D8%AC%D8%B2+%D8%A8%D9%8A%D8%AF%D9%88%D8%B1+%D8%B9%D9%84%D9%89+%D8%B4%D8%B1%D8%AD+%D8%A8%D8%B3%D9%8A%D8%B7.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%D9%8A%D8%B4%D8%B1%D8%AD+%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A7%D8%AA+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B9%D9%8A%D8%A7%D8%AF%D8%A9+%D9%88%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.+%D8%AA%D8%AD%D8%A8+%D8%A3%D8%A8%D8%B9%D8%AA%D9%87%D9%88%D9%84%D9%83+%D8%AA%D8%B4%D9%88%D9%81%D9%87%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="12" data-cat="عيادات" data-city="المحلة الكبرى" data-phone="+201120155252">
+  <div class="top">
+    <span class="num">31</span>
+    <div class="info">
+      <div class="name">عيادة د. معاذ السيد</div>
+      <div class="tags"><span class="tag cat">عيادة أسنان وتجميل</span><span class="tag area">المحلة الكبرى</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m12">السلام عليكم دكتور معاذ، أنا أحمد من VIZORA Creative Media.
+عيادات التجميل وزراعة الأسنان بتحتاج فيديو بيطمن المريض قبل ما ييجي. بعمل فيديو قصير بالـAI (٢٠-٣٠ ثانية) عن الحالة والنتيجة والمواعيد، جاهز للستوري.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة. فودافون كاش.
+أبعتلك عينة الأسلوب؟</div><button class="more" type="button" data-target="m12">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201120155252?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D8%AF%D9%83%D8%AA%D9%88%D8%B1+%D9%85%D8%B9%D8%A7%D8%B0%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%B9%D9%8A%D8%A7%D8%AF%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%AC%D9%85%D9%8A%D9%84+%D9%88%D8%B2%D8%B1%D8%A7%D8%B9%D8%A9+%D8%A7%D9%84%D8%A3%D8%B3%D9%86%D8%A7%D9%86+%D8%A8%D8%AA%D8%AD%D8%AA%D8%A7%D8%AC+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%A8%D9%8A%D8%B7%D9%85%D9%86+%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D8%B6+%D9%82%D8%A8%D9%84+%D9%85%D8%A7+%D9%8A%D9%8A%D8%AC%D9%8A.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D8%A8%D8%A7%D9%84%D9%80AI+%28%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9%29+%D8%B9%D9%86+%D8%A7%D9%84%D8%AD%D8%A7%D9%84%D8%A9+%D9%88%D8%A7%D9%84%D9%86%D8%AA%D9%8A%D8%AC%D8%A9+%D9%88%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D8%B3%D8%AA%D9%88%D8%B1%D9%8A.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%B9%D9%8A%D9%86%D8%A9+%D8%A7%D9%84%D8%A3%D8%B3%D9%84%D9%88%D8%A8%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="13" data-cat="أثاث" data-city="المحلة الكبرى" data-phone="+201201962511">
+  <div class="top">
+    <span class="num">32</span>
+    <div class="info">
+      <div class="name">موبليات نصر للأثاث</div>
+      <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">المحلة الكبرى</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m13">أهلاً، أنا أحمد من VIZORA Creative Media بالمحلة.
+الأثاث بيتشترى بالعين، بس الفيديو هو اللي بيخلي العميل ييجي للمعرض. بعمل فيديو قصير يعرض غرفة كاملة أو موديل جديد في نص دقيقة، جاهز لصفحتكم والواتساب.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة موديلات. الدفع فودافون كاش.
+تحب أرسل عينة؟</div><button class="more" type="button" data-target="m13">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201201962511?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media+%D8%A8%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9.%0A%D8%A7%D9%84%D8%A3%D8%AB%D8%A7%D8%AB+%D8%A8%D9%8A%D8%AA%D8%B4%D8%AA%D8%B1%D9%89+%D8%A8%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D8%8C+%D8%A8%D8%B3+%D8%A7%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%87%D9%88+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D9%8A%D8%AE%D9%84%D9%8A+%D8%A7%D9%84%D8%B9%D9%85%D9%8A%D9%84+%D9%8A%D9%8A%D8%AC%D9%8A+%D9%84%D9%84%D9%85%D8%B9%D8%B1%D8%B6.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%8A%D8%B9%D8%B1%D8%B6+%D8%BA%D8%B1%D9%81%D8%A9+%D9%83%D8%A7%D9%85%D9%84%D8%A9+%D8%A3%D9%88+%D9%85%D9%88%D8%AF%D9%8A%D9%84+%D8%AC%D8%AF%D9%8A%D8%AF+%D9%81%D9%8A+%D9%86%D8%B5+%D8%AF%D9%82%D9%8A%D9%82%D8%A9%D8%8C+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D8%B5%D9%81%D8%AD%D8%AA%D9%83%D9%85+%D9%88%D8%A7%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%D9%85%D9%88%D8%AF%D9%8A%D9%84%D8%A7%D8%AA.+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B1%D8%B3%D9%84+%D8%B9%D9%8A%D9%86%D8%A9%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="14" data-cat="أثاث" data-city="المحلة الكبرى" data-phone="+201221427322">
+  <div class="top">
+    <span class="num">33</span>
+    <div class="info">
+      <div class="name">المنياوى للموبيليات</div>
+      <div class="tags"><span class="tag cat">أثاث</span><span class="tag area">المحلة الكبرى - عزبة البهلوان</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m14">مساء الخير، أنا أحمد من VIZORA Creative Media.
+المنياوى اسم بيتباع في عزبة البهلوان، والمشكلة إن اللي برة المنطقة مش شايف الشغل. فيديو قصير لغرفة أو موديل بيوصل لعميل أبعد من المحلة.
+١٥٠٠ جنيه، ولو عايزين ٣ فيديوهات ٢٥٠٠. فودافون كاش.
+أبعتلك العينة هنا؟</div><button class="more" type="button" data-target="m14">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201221427322?text=%D9%85%D8%B3%D8%A7%D8%A1+%D8%A7%D9%84%D8%AE%D9%8A%D8%B1%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D9%85%D9%86%D9%8A%D8%A7%D9%88%D9%89+%D8%A7%D8%B3%D9%85+%D8%A8%D9%8A%D8%AA%D8%A8%D8%A7%D8%B9+%D9%81%D9%8A+%D8%B9%D8%B2%D8%A8%D8%A9+%D8%A7%D9%84%D8%A8%D9%87%D9%84%D9%88%D8%A7%D9%86%D8%8C+%D9%88%D8%A7%D9%84%D9%85%D8%B4%D9%83%D9%84%D8%A9+%D8%A5%D9%86+%D8%A7%D9%84%D9%84%D9%8A+%D8%A8%D8%B1%D8%A9+%D8%A7%D9%84%D9%85%D9%86%D8%B7%D9%82%D8%A9+%D9%85%D8%B4+%D8%B4%D8%A7%D9%8A%D9%81+%D8%A7%D9%84%D8%B4%D8%BA%D9%84.+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%82%D8%B5%D9%8A%D8%B1+%D9%84%D8%BA%D8%B1%D9%81%D8%A9+%D8%A3%D9%88+%D9%85%D9%88%D8%AF%D9%8A%D9%84+%D8%A8%D9%8A%D9%88%D8%B5%D9%84+%D9%84%D8%B9%D9%85%D9%8A%D9%84+%D8%A3%D8%A8%D8%B9%D8%AF+%D9%85%D9%86+%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87%D8%8C+%D9%88%D9%84%D9%88+%D8%B9%D8%A7%D9%8A%D8%B2%D9%8A%D9%86+%D9%A3+%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA+%D9%A2%D9%A5%D9%A0%D9%A0.+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%A3%D8%A8%D8%B9%D8%AA%D9%84%D9%83+%D8%A7%D9%84%D8%B9%D9%8A%D9%86%D8%A9+%D9%87%D9%86%D8%A7%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+<article class="card" data-i="15" data-cat="عقارات" data-city="المحلة الكبرى" data-phone="+201289594956">
+  <div class="top">
+    <span class="num">34</span>
+    <div class="info">
+      <div class="name">تسويق عقارات المحلة (م. مجد عوض الله)</div>
+      <div class="tags"><span class="tag cat">عقارات</span><span class="tag area">المحلة الكبرى</span></div>
+    </div>
+    <button class="tick" type="button" aria-pressed="false" title="علّم كمرسل">✓</button>
+  </div>
+  <div class="msgbox"><div class="msgtext" id="m15">السلام عليكم م. مجد، أنا أحمد من VIZORA Creative Media.
+الشقة بتتباع أسرع لما يبقى ليها فيديو جولة قصير. بعمل فيديو ٢٠-٣٠ ثانية لأي وحدة (الغرف، المساحة، السعر، الموقع) جاهز للواتساب وفيسبوك.
+١٥٠٠ جنيه للفيديو، ٢٥٠٠ لثلاثة وحدات. الدفع فودافون كاش.
+تحب أعملك فيديو على وحدة من اللي عندك؟</div><button class="more" type="button" data-target="m15">اقرأ الرسالة كاملة</button></div>
+  <a class="btn" href="https://wa.me/201289594956?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%85.+%D9%85%D8%AC%D8%AF%D8%8C+%D8%A3%D9%86%D8%A7+%D8%A3%D8%AD%D9%85%D8%AF+%D9%85%D9%86+VIZORA+Creative+Media.%0A%D8%A7%D9%84%D8%B4%D9%82%D8%A9+%D8%A8%D8%AA%D8%AA%D8%A8%D8%A7%D8%B9+%D8%A3%D8%B3%D8%B1%D8%B9+%D9%84%D9%85%D8%A7+%D9%8A%D8%A8%D9%82%D9%89+%D9%84%D9%8A%D9%87%D8%A7+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%AC%D9%88%D9%84%D8%A9+%D9%82%D8%B5%D9%8A%D8%B1.+%D8%A8%D8%B9%D9%85%D9%84+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D9%A2%D9%A0-%D9%A3%D9%A0+%D8%AB%D8%A7%D9%86%D9%8A%D8%A9+%D9%84%D8%A3%D9%8A+%D9%88%D8%AD%D8%AF%D8%A9+%28%D8%A7%D9%84%D8%BA%D8%B1%D9%81%D8%8C+%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9%D8%8C+%D8%A7%D9%84%D8%B3%D8%B9%D8%B1%D8%8C+%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%29+%D8%AC%D8%A7%D9%87%D8%B2+%D9%84%D9%84%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8+%D9%88%D9%81%D9%8A%D8%B3%D8%A8%D9%88%D9%83.%0A%D9%A1%D9%A5%D9%A0%D9%A0+%D8%AC%D9%86%D9%8A%D9%87+%D9%84%D9%84%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D8%8C+%D9%A2%D9%A5%D9%A0%D9%A0+%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D8%A9+%D9%88%D8%AD%D8%AF%D8%A7%D8%AA.+%D8%A7%D9%84%D8%AF%D9%81%D8%B9+%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86+%D9%83%D8%A7%D8%B4.%0A%D8%AA%D8%AD%D8%A8+%D8%A3%D8%B9%D9%85%D9%84%D9%83+%D9%81%D9%8A%D8%AF%D9%8A%D9%88+%D8%B9%D9%84%D9%89+%D9%88%D8%AD%D8%AF%D8%A9+%D9%85%D9%86+%D8%A7%D9%84%D9%84%D9%8A+%D8%B9%D9%86%D8%AF%D9%83%D8%9F" target="_blank" rel="noopener">ابعت على واتساب</a>
+</article>
+</main>
+<div class="empty hide" id="empty">مفيش حد في الفلتر ده.</div>
+<footer>VIZORA Creative Media — كفر الزيات<br>الصفحة دي للاستخدام الشخصي ومش مفهرسة في جوجل.</footer>
+<script>
+var TOTAL=34;
+var KEY='vizora_outreach_sent_v2';
+var sent={};
+try{sent=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){sent={};}
+var state={cat:'all',city:'allarea',hide:false};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sent));}catch(e){}}
+function render(){
+  var cards=[].slice.call(document.querySelectorAll('.card'));
+  var shown=0,sentCount=0;
+  cards.forEach(function(c){
+    var i=c.getAttribute('data-i');
+    var isSent=!!sent[i];
+    c.classList.toggle('sent',isSent);
+    var t=c.querySelector('.tick'); t.setAttribute('aria-pressed',isSent?'true':'false');
+    if(isSent) sentCount++;
+    var okCat=(state.cat==='all'||c.getAttribute('data-cat')===state.cat);
+    var okCity=(state.city==='allarea'||c.getAttribute('data-city')===state.city);
+    var okHide=!(state.hide&&isSent);
+    var vis=okCat&&okCity&&okHide;
+    c.classList.toggle('hide',!vis);
+    if(vis) shown++;
+  });
+  document.getElementById('left').textContent=String(TOTAL-sentCount);
+  document.getElementById('total').textContent=String(TOTAL);
+  document.getElementById('sentnote').textContent=sentCount?('اتبعت '+sentCount):'';
+  document.getElementById('prog').style.width=(TOTAL?Math.round(sentCount/TOTAL*100):0)+'%';
+  document.getElementById('empty').classList.toggle('hide',shown>0);
+}
+document.querySelectorAll('.tick').forEach(function(b){
+  b.addEventListener('click',function(){
+    var c=b.closest('.card'), i=c.getAttribute('data-i');
+    if(sent[i]) delete sent[i]; else sent[i]=1;
+    save(); render();
+  });
+});
+document.querySelectorAll('.more').forEach(function(b){
+  b.addEventListener('click',function(){
+    var el=document.getElementById(b.getAttribute('data-target'));
+    var open=el.classList.toggle('open');
+    b.textContent=open?'اقفل الرسالة':'اقرأ الرسالة كاملة';
+  });
+});
+document.getElementById('cats').addEventListener('click',function(ev){
+  var b=ev.target.closest('.chip'); if(!b) return;
+  state.cat=b.getAttribute('data-v')||'all';
+  document.querySelectorAll('#cats .chip').forEach(function(x){x.classList.toggle('on',x===b);});
+  render();
+});
+document.getElementById('cities').addEventListener('click',function(ev){
+  var b=ev.target.closest('.chip'); if(!b) return;
+  var f=b.getAttribute('data-f');
+  if(f==='hide'){ state.hide=!state.hide; b.classList.toggle('on',state.hide); render(); return; }
+  state.city=b.getAttribute('data-v')||'allarea';
+  document.querySelectorAll('#cities .chip[data-f="city"],#cities .chip[data-f="allarea"]').forEach(function(x){x.classList.toggle('on',x===b);});
+  render();
+});
+render();
+</script>
+</body>
+</html>
